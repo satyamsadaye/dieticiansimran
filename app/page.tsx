@@ -11,7 +11,7 @@ export default function Page() {
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-2 sm:px-8 sm:py-3">
         <a href="https://www.instagram.com/dietician_simran_kumawat/" className="flex items-center gap-3" aria-label="Simran Kumawat on Instagram">
           <span className="flex flex-col gap-0.5">
-            <span className="font-serif text-3xl font-semibold leading-none text-foreground">Simran Kumawat</span>
+            <span className="font-serif text-3xl font-semibold leading-none text-foreground/80">Simran Kumawat</span>
             <span className="text-xs font-normal text-muted-foreground">Dietitian &amp; lifestyle coach</span>
           </span>
         </a>
@@ -38,14 +38,14 @@ export default function Page() {
           <h2 className="mt-1.5 whitespace-nowrap font-sans text-lg font-semibold leading-snug sm:text-xl">Complete your payment</h2>
           <div className="mt-3.5 rounded-2xl bg-secondary/70 p-3.5">
             <p className="text-[0.65rem] font-semibold uppercase leading-4 tracking-[0.14em] text-secondary-foreground">What you&apos;ll get</p>
-            <ul className="mt-2.5 flex flex-col gap-2.5 text-[0.8rem] leading-relaxed text-foreground">
+            <ul className="mt-2.5 flex flex-col gap-2.5 text-[0.82rem] leading-relaxed text-foreground">
               <li className="flex items-start gap-2"><span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-background text-primary"><Check size={11} aria-hidden="true" /></span><span>Nutrition guidance shaped around your routine</span></li>
               <li className="flex items-start gap-2"><span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-background text-primary"><Check size={11} aria-hidden="true" /></span><span>Practical food choices for everyday life</span></li>
               <li className="flex items-start gap-2"><span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-background text-primary"><Check size={11} aria-hidden="true" /></span><span>Small, sustainable lifestyle steps</span></li>
             </ul>
           </div>
           <div className="mt-4 flex flex-col items-center gap-2">
-            <span className="gold-hallmark inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.5rem] font-bold uppercase leading-none tracking-[0.06em] sm:text-[0.55rem] sm:tracking-[0.09em]">
+            <span className="gold-hallmark inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.6rem] font-bold uppercase leading-none tracking-[0.06em] sm:text-[0.6rem] sm:tracking-[0.09em]">
               <Medal size={10} strokeWidth={2.4} className="shrink-0" aria-hidden="true" />
               Gold Medalist <span aria-hidden="true" className="opacity-50">·</span> Clinical Dietitian
             </span>
