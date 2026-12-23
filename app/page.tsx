@@ -22,8 +22,8 @@ export default function Page() {
 
       <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-8 pt-5 text-center sm:px-8 sm:pb-10 sm:pt-2">
         <p className="mb-1 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-secondary-foreground"><span className="size-2 rounded-full bg-primary" /> Your next chapter starts here</p>
-        <h1 className="w-full max-w-3xl font-sans text-4xl font-semibold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-6xl min-[900px]:max-w-none min-[900px]:whitespace-nowrap">Thank you for choosing <span className="you-emphasis italic text-primary">you.</span><Flower2 className="you-flower ml-1 inline-block size-5 align-middle text-primary sm:size-6" aria-hidden="true" /></h1>
-        <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">Taking the first step toward a healthier lifestyle is something to be proud of. I&apos;m so glad to be part of your journey.</p>
+        <h1 className="w-full max-w-3xl font-sans text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-6xl min-[900px]:max-w-none min-[900px]:whitespace-nowrap">Thank you for choosing <span className="you-emphasis italic text-primary">you.</span><Flower2 className="you-flower ml-1 inline-block size-5 align-middle text-primary sm:size-6" aria-hidden="true" /></h1>
+        <p className="mt-2 max-w-[19rem] text-base leading-relaxed text-muted-foreground sm:max-w-xl sm:text-lg">Taking the first step toward a healthier lifestyle is something to be proud of. I&apos;m so glad to be part of your journey.</p>
 
         <div className="mt-3 flex w-full flex-col items-center justify-center gap-4 min-[900px]:mt-4 min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-5">
           <div className="w-[calc(100vw-2.25rem)] max-w-none overflow-hidden rounded-[1.75rem] border border-border bg-card p-0 shadow-[0_28px_72px_-36px_rgba(39,66,48,0.5)] sm:w-full sm:max-w-[16rem] sm:p-2 min-[900px]:max-w-[17.5rem] lg:max-w-[19.5rem]">
