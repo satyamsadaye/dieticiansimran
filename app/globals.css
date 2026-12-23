@@ -95,6 +95,69 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   display: none;
 }
 
+/* Animated ring that travels around the video-note and payment cards */
+.glow-frame {
+  position: relative;
+  padding: 2px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glow-frame::before {
+  content: '';
+  position: absolute;
+  inset: -70%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 190deg,
+    color-mix(in oklab, var(--primary) 85%, transparent) 235deg,
+    #c8d94e 285deg,
+    #e8f08a 310deg,
+    transparent 345deg 360deg
+  );
+  animation: glow-spin 7s linear infinite;
+}
+
+.glow-frame > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes glow-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Soft light band that drifts across the card surface */
+.sheen-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(200, 217, 78, 0.18) 52%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 140% 0;
+  animation: sheen-drift 6.5s ease-in-out infinite;
+}
+
+@keyframes sheen-drift {
+  0% { background-position: 140% 0; }
+  55%, 100% { background-position: -60% 0; }
+}
+
 /* Centered Instagram carousel (3 posts per view) with soft fades at both ends */
 .instagram-carousel-track {
   padding-inline: 0.5rem;
@@ -116,4 +179,6 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   .you-emphasis { animation: none; }
   .you-flower { animation: none; opacity: 1; transform: none; }
   .payment-cta { transition: none; }
+  .glow-frame::before { animation: none; opacity: 0.55; }
+  .sheen-sweep::after { animation: none; opacity: 0; }
 }

@@ -2,6 +2,7 @@ import { Apple, ArrowUpRight, AtSign, Check, CreditCard, Flower2, Landmark, Lock
 import { InstagramReelsCarousel } from '@/components/reels-carousel'
 import { CouponCode } from '@/components/coupon-code'
 import { IntroVideoNote } from '@/components/intro-video-note'
+import { ProfileSection } from '@/components/profile-section'
 
 const paymentDestination = 'https://pages.razorpay.com/dtsimrankumawat'
 
@@ -25,12 +26,13 @@ export default function Page() {
         <h1 className="w-full max-w-3xl font-sans text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-6xl min-[900px]:max-w-none min-[900px]:whitespace-nowrap">Thank you for choosing <span className="you-emphasis italic text-primary">you.</span><Flower2 className="you-flower ml-1 inline-block size-5 align-middle text-primary sm:size-6" aria-hidden="true" /></h1>
         <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">Taking the first step toward a healthier lifestyle is something to be proud of. I&apos;m so glad to be part of your journey.</p>
 
-        <div className="mt-3 flex w-full flex-col items-center justify-center gap-4 min-[900px]:mt-4 min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-5">
-          <div className="w-[calc(100vw-2.25rem)] max-w-none overflow-hidden rounded-[1.75rem] border border-border bg-card p-0 shadow-[0_28px_72px_-36px_rgba(39,66,48,0.5)] sm:w-full sm:max-w-[16rem] sm:p-2 min-[900px]:max-w-[17.5rem] lg:max-w-[19.5rem]">
+        <div className="mt-3 flex w-full flex-col items-center justify-center gap-4 min-[900px]:mt-4 min-[900px]:flex-row min-[900px]:items-stretch min-[900px]:gap-6">
+          <div className="w-[calc(100vw-2.25rem)] max-w-none overflow-hidden rounded-[1.75rem] border border-border bg-card p-0 shadow-[0_28px_72px_-36px_rgba(39,66,48,0.5)] sm:w-full sm:max-w-[16rem] sm:p-2 min-[900px]:max-w-[21rem] lg:max-w-[23rem]">
             <IntroVideoNote />
           </div>
 
-          <div className="mt-5 w-full max-w-md rounded-3xl border border-border bg-card p-4 text-left sm:p-5 min-[900px]:mt-0 min-[900px]:max-w-[21.5rem] lg:max-w-[24rem]">
+          <div className="glow-frame mt-5 w-full max-w-md rounded-3xl shadow-[0_24px_60px_-40px_rgba(39,66,48,0.45)] sm:max-w-[21.5rem] min-[900px]:mt-0 min-[900px]:max-w-[26rem] lg:max-w-[29rem]">
+          <div className="sheen-sweep rounded-[1.4rem] bg-card p-4 text-left sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[0.65rem] font-semibold uppercase leading-4 tracking-[0.14em] text-muted-foreground">One small step</p>
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary"><Apple size={14} aria-hidden="true" /></span>
@@ -62,14 +64,16 @@ export default function Page() {
           </div>
           <CouponCode code="Diet20" />
           </div>
+          </div>
         </div>
+      </section>
 
-        <div className="mt-16 flex w-full max-w-4xl items-center gap-4" aria-hidden="true">
-          <span className="h-px flex-1 bg-border" />
-          <Apple size={17} className="text-primary" />
-          <span className="h-px flex-1 bg-border" />
-        </div>
-        <div className="mt-6 w-full">
+      <div className="w-full text-left">
+        <ProfileSection destination={paymentDestination} />
+      </div>
+
+      <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-8 pt-12 text-center sm:px-8 sm:pb-10 sm:pt-16">
+        <div className="w-full">
           <InstagramReelsCarousel />
         </div>
         <p className="mt-8 max-w-md text-sm leading-relaxed text-muted-foreground">No extremes, no pressure. Just thoughtful guidance, small steps, and a plan that fits your real life.</p>

@@ -49,7 +49,7 @@ export function IntroVideoNote() {
   }
 
   return (
-    <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem] bg-secondary">
+    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-secondary min-[900px]:aspect-auto min-[900px]:h-full">
       {!ended && (
         <video
           ref={videoRef}
