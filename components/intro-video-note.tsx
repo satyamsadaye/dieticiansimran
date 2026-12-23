@@ -1,0 +1,93 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { Play, Pause } from 'lucide-react'
+
+/**
+ * Portrait intro video note.
+ *
+ * Keeps the original card frame, gradient, overlay text and play badge from
+ * the static thumbnail version. The video is muted and starts playing on its
+ * own after a short delay; the play badge stays on top and toggles playback.
+ */
+export function IntroVideoNote() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [started, setStarted] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    // Autoplay after 2 seconds, muted so browsers allow it without a gesture.
+    const timer = window.setTimeout(() => {
+      video.muted = true
+      const attempt = video.play()
+      if (attempt && typeof attempt.catch === 'function') {
+        attempt.catch(() => {
+          // Autoplay blocked (e.g. battery saver): leave the poster frame up.
+          setStarted(false)
+        })
+      }
+    }, 2000)
+
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  const togglePlayback = () => {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      video.muted = false
+      video.play().catch(() => {
+        video.muted = true
+        video.play().catch(() => {})
+      })
+    } else {
+      video.pause()
+    }
+  }
+
+  return (
+    <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem] bg-secondary">
+      <video
+        ref={videoRef}
+        src="/images/simran-note.mp4"
+        poster="/images/simran-welcome-frame.png"
+        playsInline
+        muted
+        loop
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        onPlay={() => {
+          setPlaying(true)
+          setStarted(true)
+        }}
+        onPause={() => setPlaying(false)}
+      />
+
+      {/* Same gradient as the thumbnail version, so the text stays legible. */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-foreground/10" />
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 text-left text-white">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/80">A little note from me</p>
+          <p className="mt-1 whitespace-nowrap font-sans text-sm font-semibold">Let&apos;s make this yours.</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={playing ? 'Pause the note from Simran' : 'Play the note from Simran'}
+        className="absolute right-3 top-3 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/20 text-white backdrop-blur transition hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+      >
+        {playing ? (
+          <Pause size={19} fill="currentColor" />
+        ) : (
+          <Play size={19} fill="currentColor" className="ml-0.5" />
+        )}
+      </button>
+    </div>
+  )
+}

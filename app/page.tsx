@@ -1,7 +1,7 @@
-import Image from 'next/image'
-import { Apple, ArrowUpRight, AtSign, Check, CreditCard, Flower2, Landmark, LockKeyhole, Medal, Play, Smartphone } from 'lucide-react'
+import { Apple, ArrowUpRight, AtSign, Check, CreditCard, Flower2, Landmark, LockKeyhole, Medal, Smartphone } from 'lucide-react'
 import { InstagramReelsCarousel } from '@/components/reels-carousel'
 import { CouponCode } from '@/components/coupon-code'
+import { IntroVideoNote } from '@/components/intro-video-note'
 
 const paymentDestination = 'https://pages.razorpay.com/dtsimrankumawat'
 
@@ -27,16 +27,7 @@ export default function Page() {
 
         <div className="mt-3 flex w-full flex-col items-center justify-center gap-4 min-[900px]:mt-4 min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-5">
           <div className="w-[calc(100vw-2.25rem)] max-w-none overflow-hidden rounded-[1.75rem] border border-border bg-card p-0 shadow-[0_28px_72px_-36px_rgba(39,66,48,0.5)] sm:w-full sm:max-w-[16rem] sm:p-2 min-[900px]:max-w-[17.5rem] lg:max-w-[19.5rem]">
-          <div className="relative aspect-[9/16] overflow-hidden rounded-[1.25rem] bg-secondary">
-            <Image src="/images/simran-welcome-frame.png" alt="Simran at her desk, smiling as she writes in a notebook" fill priority className="object-cover object-center" sizes="(max-width: 640px) 100vw, 384px" />
-            <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-foreground/10" />
-            <div className="absolute inset-x-0 bottom-0 p-3 text-left text-white">
-              <div><p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/80">A little note from me</p><p className="mt-1 whitespace-nowrap font-sans text-sm font-semibold">Let&apos;s make this yours.</p></div>
-            </div>
-            <span className="absolute right-3 top-3 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/20 text-white backdrop-blur" aria-hidden="true">
-                <Play size={19} fill="currentColor" className="ml-0.5" />
-              </span>
-            </div>
+            <IntroVideoNote />
           </div>
 
           <div className="mt-5 w-full max-w-md rounded-3xl border border-border bg-card p-4 text-left sm:p-5 min-[900px]:mt-0 min-[900px]:max-w-[21.5rem] lg:max-w-[24rem]">
