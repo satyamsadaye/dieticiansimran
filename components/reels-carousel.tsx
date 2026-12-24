@@ -1,8 +1,29 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, Play, type LucideProps } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+
+function InstagramIcon({ size = 24, ...props }: LucideProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
 
 const instagramPosts = [
   {
@@ -132,11 +153,19 @@ export function InstagramReelsCarousel() {
   }, [])
 
   return (
-    <section className="mx-auto w-full max-w-3xl" aria-labelledby="instagram-carousel-title">
-      <div className="mb-5 flex items-end justify-between gap-4 text-left">
+    <section className="relative mx-auto w-full max-w-3xl" aria-labelledby="instagram-carousel-title">
+      <div className="mb-6 flex items-end justify-between gap-4 text-left">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">A little more from me</p>
-          <h2 id="instagram-carousel-title" className="mt-1 font-sans text-2xl font-semibold">From my Instagram</h2>
+          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            <span className="flex size-6 items-center justify-center rounded-full bg-secondary text-primary">
+              <InstagramIcon size={13} aria-hidden="true" />
+            </span>
+            A little more from me
+          </p>
+          <h2 id="instagram-carousel-title" className="mt-2 font-sans text-2xl font-semibold sm:text-3xl">
+            From my <span className="font-serif italic text-primary">Instagram</span>
+          </h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">Small habits, everyday food, and a few things I get asked a lot.</p>
         </div>
         <div className="flex shrink-0 gap-2">
           <Button type="button" variant="outline" size="icon-lg" aria-label="Scroll Instagram posts left" aria-controls="instagram-posts-track" onClick={() => scrollTrack(-1)}>
@@ -187,7 +216,7 @@ export function InstagramReelsCarousel() {
           return (
             <article
               key={`${post.slug}-${index < POST_COUNT ? 'a' : 'b'}`}
-              className="w-60 shrink-0 overflow-hidden rounded-3xl border border-border bg-card"
+              className="group/card w-60 shrink-0 overflow-hidden rounded-3xl border border-border bg-card shadow-[0_18px_40px_-28px_rgba(39,66,48,0.55)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-24px_rgba(39,66,48,0.55)]"
             >
               <div className="relative aspect-[9/16] overflow-hidden bg-secondary">
                 <a
@@ -202,11 +231,18 @@ export function InstagramReelsCarousel() {
                     alt={post.label}
                     loading="lazy"
                     decoding="async"
-                    className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+                  <span className="pointer-events-none absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg backdrop-blur-sm transition duration-300 group-hover:scale-110" aria-hidden="true">
+                    <Play size={18} fill="currentColor" />
+                  </span>
                 </a>
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-14 items-center bg-card px-3" aria-hidden="true">
-                  <span className="truncate text-xs font-semibold text-foreground">dietician_simran_kumawat</span>
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-12 items-center gap-2 bg-gradient-to-b from-black/55 to-transparent px-3" aria-hidden="true">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/90 text-primary">
+                    <InstagramIcon size={12} />
+                  </span>
+                  <span className="truncate text-xs font-semibold text-white drop-shadow">dietician_simran_kumawat</span>
                 </div>
               </div>
               <div className="flex items-center justify-between gap-3 p-3">
