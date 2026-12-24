@@ -1,5 +1,6 @@
 import { Briefcase, GraduationCap, Mail, MapPin, Phone, Stethoscope } from 'lucide-react'
 import { BookingCalendar } from '@/components/booking-calendar'
+import { PhoneReveal } from '@/components/phone-reveal'
 import { VisitReasonsChart } from '@/components/visit-reasons-chart'
 
 const education = [
@@ -69,7 +70,7 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
             </li>
             <li className="flex items-start gap-2.5">
               <Phone size={15} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-              <a href="tel:+919712711646" className="underline-offset-4 hover:underline">97127 11646</a>
+              <PhoneReveal />
             </li>
             <li className="flex items-start gap-2.5">
               <Mail size={15} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
