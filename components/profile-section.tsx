@@ -1,4 +1,4 @@
-import { GraduationCap, Mail, MapPin, Phone, Stethoscope } from 'lucide-react'
+import { Briefcase, GraduationCap, Mail, MapPin, Phone, Stethoscope } from 'lucide-react'
 import { BookingCalendar } from '@/components/booking-calendar'
 import { VisitReasonsChart } from '@/components/visit-reasons-chart'
 
@@ -15,17 +15,29 @@ const education = [
     period: '2017 – 2020',
     note: 'Gold Medallist · 9.5 CGPA',
   },
+]
+
+const experience = [
   {
-    qualification: 'HSC (GSEB)',
-    institute: 'Vidhyakunj, Vapi',
-    period: '2017',
-    note: '85%',
+    role: 'Clinical Dietician',
+    organisation: 'Zydus Hospitals',
+    period: 'Mar 2026 – Present',
+    location: 'Ahmedabad, Gujarat · On-site',
+    note: 'Present',
   },
   {
-    qualification: 'SSC (ICSE)',
-    institute: 'Vapi Public School, Vapi',
-    period: '2015',
-    note: '90%',
+    role: 'Clinical Dietician',
+    organisation: 'Lockstep Healthcare · Full-time',
+    period: 'Aug 2024 – Mar 2026',
+    location: 'Ahmedabad, Gujarat · On-site',
+    note: '1 yr 8 mos',
+  },
+  {
+    role: 'Dietician Intern',
+    organisation: 'Shree Krishna Hospital & Medical Research Center · Full-time',
+    period: 'Aug 2023 – Jul 2024',
+    location: 'Karamsad',
+    note: '1 yr',
   },
 ]
 
@@ -82,11 +94,34 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
             </h2>
             <p className="mt-1 text-sm font-medium text-primary">Qualified Nutritionist · Clinical Dietitian</p>
             <p className="mt-3 max-w-xl text-[0.88rem] leading-relaxed text-muted-foreground">
-              Gold Medallist in Food Science and a clinical dietetics postgraduate, Simran has a year of hands-on hospital
-              experience with live patients and case studies at Shree Krishna Hospital, Karamsad. She plans hospital- and
-              home-based diets, runs OPD consultations across a wide range of conditions, and keeps a close follow-up on
-              every patient&apos;s progress.
+              Gold Medallist in Food Science and a clinical dietetics postgraduate, Simran is a Clinical Dietician at Zydus
+              Hospitals, Ahmedabad, with previous clinical roles at Lockstep Healthcare and Shree Krishna Hospital,
+              Karamsad. She plans hospital- and home-based diets, runs OPD consultations across a wide range of
+              conditions, and keeps a close follow-up on every patient&apos;s progress.
             </p>
+          </div>
+
+          <div className="rounded-3xl border border-border bg-card p-5">
+            <div className="flex items-center gap-2">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                <Briefcase size={14} aria-hidden="true" />
+              </span>
+              <h3 className="font-sans text-lg font-semibold leading-tight">Experience</h3>
+            </div>
+            <ol className="mt-4 flex flex-col gap-4">
+              {experience.map((item) => (
+                <li key={item.organisation} className="border-l-2 border-secondary pl-3.5">
+                  <p className="text-[0.85rem] font-semibold leading-snug text-foreground">{item.role}</p>
+                  <p className="mt-0.5 text-[0.78rem] leading-relaxed text-muted-foreground">{item.organisation}</p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] text-muted-foreground">
+                    <span>{item.period}</span>
+                    <span aria-hidden="true" className="opacity-40">·</span>
+                    <span className="font-medium text-primary">{item.note}</span>
+                  </p>
+                  <p className="mt-0.5 text-[0.72rem] leading-relaxed text-muted-foreground">{item.location}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-5">
@@ -111,14 +146,14 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
             </ol>
           </div>
 
-          <div className="rounded-3xl border border-border bg-card p-5">
+          <div className="rounded-3xl border border-border bg-card p-4">
             <div className="flex items-center gap-2">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
                 <Stethoscope size={14} aria-hidden="true" />
               </span>
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Where I help most</p>
             </div>
-            <div className="mt-4">
+            <div className="mt-3">
               <VisitReasonsChart />
             </div>
           </div>
