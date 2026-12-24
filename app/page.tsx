@@ -2,13 +2,14 @@ import { Apple, ArrowUpRight, AtSign, Check, CreditCard, Flower2, Landmark, Lock
 import { InstagramReelsCarousel } from '@/components/reels-carousel'
 import { CouponCode } from '@/components/coupon-code'
 import { IntroVideoNote } from '@/components/intro-video-note'
+import { MobileBookBar } from '@/components/mobile-book-bar'
 import { ProfileSection } from '@/components/profile-section'
 
 const paymentDestination = 'https://pages.razorpay.com/dtsimrankumawat'
 
 export default function Page() {
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="min-h-screen overflow-hidden bg-background pb-24 text-foreground sm:pb-0">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-2 sm:px-8 sm:py-3">
         <a href="https://www.instagram.com/dietician_simran_kumawat/" className="flex items-center gap-3" aria-label="Simran Kumawat on Instagram">
           <span className="flex flex-col gap-0.5">
@@ -68,6 +69,9 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Sentinel: the sticky bar appears once this scrolls past the top of the viewport */}
+      <div id="hero-end" aria-hidden="true" className="h-px w-full" />
+
       <div className="w-full text-left">
         <ProfileSection destination={paymentDestination} />
       </div>
@@ -80,6 +84,9 @@ export default function Page() {
         <a href="https://www.instagram.com/dietician_simran_kumawat/" target="_blank" rel="noreferrer" className="mt-5 text-sm font-semibold text-primary underline-offset-4 hover:underline">Questions? Say hello on Instagram</a>
       </section>
       <footer className="border-t border-border/70 px-5 py-5 text-center text-xs text-muted-foreground">Made with care by Simran Kumawat <span aria-hidden="true">·</span> Your wellbeing, your pace</footer>
+
+      {/* Mobile sticky booking bar */}
+      <MobileBookBar destination={paymentDestination} sentinelId="hero-end" />
     </main>
   )
 }
