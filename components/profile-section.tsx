@@ -7,8 +7,8 @@ const education = [
   {
     qualification: 'Post Graduate Diploma in Clinical Dietetics',
     institute: 'CAM Institute, Bhaikaka University, Karamsad, Anand',
-    period: 'Aug 2023 – Jul 2024',
-    note: 'Pursuing',
+    period: 'Aug 2023 – Dec 2024',
+    note: '',
   },
   {
     qualification: 'B.Sc. in Food Science & Quality Control (FSQC)',
@@ -139,8 +139,12 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
                   <p className="mt-0.5 text-[0.78rem] leading-relaxed text-muted-foreground">{item.institute}</p>
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] text-muted-foreground">
                     <span>{item.period}</span>
-                    <span aria-hidden="true" className="opacity-40">·</span>
-                    <span className="font-medium text-primary">{item.note}</span>
+                    {item.note ? (
+                      <>
+                        <span aria-hidden="true" className="opacity-40">·</span>
+                        <span className="font-medium text-primary">{item.note}</span>
+                      </>
+                    ) : null}
                   </p>
                 </li>
               ))}
