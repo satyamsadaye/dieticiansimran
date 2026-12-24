@@ -54,18 +54,18 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,22rem)] lg:gap-12">
         {/* Portrait + contact */}
         <div className="flex flex-col gap-5">
-          <div className="overflow-hidden rounded-[1.75rem] border border-border bg-secondary shadow-[0_28px_72px_-40px_rgba(39,66,48,0.5)]">
+          <div className="w-full overflow-hidden rounded-[1.75rem] border border-border bg-secondary shadow-[0_28px_72px_-40px_rgba(39,66,48,0.5)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/simran-welcome-frame.png"
+              src="/images/simran-about.jpeg"
               alt="Simran Kumawat, clinical dietitian, at her desk"
-              className="aspect-[4/5] w-full object-cover object-[center_28%]"
+              className="h-[26rem] w-full object-cover object-[center_30%]"
             />
           </div>
           <ul className="flex flex-col gap-2.5 text-left text-[0.82rem] text-foreground">
             <li className="flex items-start gap-2.5">
               <MapPin size={15} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-              <span>Anand, Gujarat</span>
+              <span>Ahmedabad, Gujarat</span>
             </li>
             <li className="flex items-start gap-2.5">
               <Phone size={15} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
