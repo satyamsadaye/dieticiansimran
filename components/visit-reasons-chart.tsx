@@ -37,9 +37,9 @@ export function VisitReasonsChart() {
 
   return (
     <div className="w-full">
-      <h3 className="font-sans text-lg font-semibold leading-tight">Top Patient Visit Reasons</h3>
-      <div className="mt-4 flex flex-col items-center gap-5">
-        <div className="relative size-36 shrink-0">
+      <h3 className="font-sans text-base font-semibold leading-tight">Top Patient Visit Reasons</h3>
+      <div className="mt-3 flex items-center gap-4">
+        <div className="relative size-24 shrink-0">
           <svg viewBox="0 0 100 100" className="size-full -rotate-90" role="img" aria-label="Top patient visit reasons, by share">
             <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="var(--secondary)" strokeWidth={STROKE} />
             {segments.map((segment) => (
@@ -57,12 +57,12 @@ export function VisitReasonsChart() {
             ))}
           </svg>
         </div>
-        <ul className="flex w-full flex-col gap-2.5 text-left">
+        <ul className="flex min-w-0 flex-1 flex-col gap-1.5 text-left">
           {segments.map((segment) => (
-            <li key={segment.label} className="flex items-center justify-between gap-3 text-[0.78rem]">
+            <li key={segment.label} className="flex items-center justify-between gap-2 text-[0.72rem] leading-tight">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} aria-hidden="true" />
-                <span className="truncate text-foreground">{segment.label}</span>
+                <span className="text-foreground">{segment.label}</span>
               </span>
               <span className="shrink-0 font-semibold tabular-nums text-foreground">{segment.value}%</span>
             </li>
