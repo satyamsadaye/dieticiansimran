@@ -1,4 +1,4 @@
-import { BadgeCheck, Mail, MapPin, Phone, Sparkles, Stethoscope } from 'lucide-react'
+import { BadgeCheck, Mail, MapPin, Phone, Stethoscope } from 'lucide-react'
 import { BookingCalendar } from '@/components/booking-calendar'
 import { PhoneReveal } from '@/components/phone-reveal'
 import { VisitReasonsChart } from '@/components/visit-reasons-chart'
@@ -32,10 +32,6 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
                 />
               </div>
             </div>
-            <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[0.68rem] font-semibold text-primary shadow-[0_10px_24px_-12px_rgba(39,66,48,0.7)] backdrop-blur">
-              <Sparkles size={12} aria-hidden="true" />
-              Clinical Dietician
-            </span>
           </div>
           <ul className="flex flex-col gap-2 rounded-2xl border border-border bg-gradient-to-b from-secondary/60 to-card p-3 text-left text-[0.82rem] text-foreground">
             <li className="flex items-center gap-2.5">
