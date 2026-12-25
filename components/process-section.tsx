@@ -32,7 +32,7 @@ const inclusions = [
 
 export function ProcessSection({ destination }: { destination: string }) {
   return (
-    <section id="how-it-works" className="w-full bg-background py-14 sm:py-20" aria-labelledby="process-title">
+    <section id="how-it-works" className="section-process-bg section-grain relative w-full overflow-hidden py-14 sm:py-20" aria-labelledby="process-title">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary">

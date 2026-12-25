@@ -40,16 +40,99 @@
   --sun: oklch(0.85 0.14 92);
 }
 
-/* Soft layered wash for the hero, staying in the same garden palette */
+/* Hero: deep forest with a gold sun blooming behind the headline.
+   High-contrast conversion band: cream type on dark green, rings pull the
+   eye to the centre. */
 .hero-wash {
+  color: oklch(0.975 0.012 100);
   background:
-    radial-gradient(60rem 32rem at 12% -12%, oklch(0.93 0.07 128 / 0.9), transparent 62%),
-    radial-gradient(46rem 28rem at 95% -6%, oklch(0.95 0.1 95 / 0.85), transparent 60%),
-    linear-gradient(180deg, oklch(0.99 0.02 110) 0%, var(--background) 78%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23f6e7bd' stroke-opacity='0.16' stroke-width='1.2'%3E%3Ccircle cx='300' cy='300' r='86'/%3E%3Ccircle cx='300' cy='300' r='146'/%3E%3Ccircle cx='300' cy='300' r='206'/%3E%3Ccircle cx='300' cy='300' r='266'/%3E%3C/g%3E%3C/svg%3E") 50% -5rem / 46rem 46rem no-repeat,
+    radial-gradient(34rem 22rem at 50% 4%, oklch(0.82 0.14 82 / 0.55), transparent 62%),
+    radial-gradient(58rem 34rem at 4% -12%, oklch(0.46 0.1 150 / 0.6), transparent 60%),
+    radial-gradient(48rem 30rem at 98% 6%, oklch(0.5 0.1 138 / 0.4), transparent 58%),
+    radial-gradient(64rem 30rem at 50% 116%, oklch(0.34 0.07 158 / 0.7), transparent 66%),
+    linear-gradient(176deg, oklch(0.32 0.062 152) 0%, oklch(0.25 0.05 155) 52%, oklch(0.21 0.042 158) 100%);
 }
+
+.hero-wash .hero-glow-a {
+  background: oklch(0.62 0.12 150 / 0.5);
+}
+
+.hero-wash .hero-glow-b {
+  background: oklch(0.8 0.13 84 / 0.4);
+}
+
+/* Hero sits on deep forest, so its type flips to cream. Cards keep dark ink. */
+.hero-wash .text-foreground { color: oklch(0.975 0.012 100); }
+.hero-wash .text-foreground\/80 { color: oklch(0.975 0.012 100 / 0.92); }
+.hero-wash .text-foreground\/70 { color: oklch(0.975 0.012 100 / 0.78); }
+.hero-wash .text-muted-foreground { color: oklch(0.87 0.022 108); }
+.hero-wash .text-primary { color: oklch(0.87 0.13 86); }
+.hero-wash .bg-secondary { background-color: oklch(1 0 0 / 0.12); }
+.hero-wash .bg-secondary\/70 { background-color: oklch(1 0 0 / 0.1); }
+.hero-wash .bg-secondary\/50 { background-color: oklch(1 0 0 / 0.08); }
+.hero-wash .text-secondary-foreground { color: oklch(0.94 0.03 100); }
+.hero-wash .border-border { border-color: oklch(1 0 0 / 0.24); }
+.hero-wash .hover\:bg-secondary:hover { background-color: oklch(1 0 0 / 0.16); }
+
+/* Inside the hero, the white cards keep the original dark ink. */
+.hero-wash .surface-card { color: oklch(0.24 0.035 150); }
+.hero-wash .surface-card .text-foreground { color: oklch(0.24 0.035 150); }
+.hero-wash .surface-card .text-muted-foreground { color: oklch(0.49 0.025 145); }
+.hero-wash .surface-card .text-primary { color: oklch(0.42 0.085 147); }
+.hero-wash .surface-card .bg-secondary { background-color: oklch(0.94 0.035 120); }
+.hero-wash .surface-card .bg-secondary\/70 { background-color: oklch(0.94 0.035 120 / 0.7); }
+.hero-wash .surface-card .bg-secondary\/50 { background-color: oklch(0.94 0.035 120 / 0.5); }
+.hero-wash .surface-card .text-secondary-foreground { color: oklch(0.31 0.055 145); }
+.hero-wash .surface-card .border-border { border-color: oklch(0.89 0.025 120); }
+.hero-wash .surface-card .bg-background { background-color: oklch(0.985 0.012 112); }
 
 .surface-card {
   background-image: linear-gradient(155deg, #ffffff 0%, oklch(0.985 0.02 116) 55%, oklch(0.97 0.04 102) 100%);
+}
+
+/* ---- Section background system ----------------------------------------
+   Each band gets its own mesh of soft radial glows in the sage / sun
+   palette plus a fine grain overlay so the washes read as paper, not flat fill. */
+.section-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+}
+
+.section-about-bg {
+  background:
+    radial-gradient(42rem 28rem at 88% 0%, oklch(0.955 0.045 132 / 0.75), transparent 62%),
+    radial-gradient(36rem 26rem at 4% 92%, oklch(0.965 0.04 96 / 0.7), transparent 64%),
+    linear-gradient(180deg, #ffffff 0%, oklch(0.985 0.014 108) 100%);
+}
+
+.section-process-bg {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%232f4a36' stroke-opacity='0.14' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M34 176c0-38 24-62 62-62 0 38-24 62-62 62Z'/%3E%3Cpath d='M34 176c14-20 30-34 50-44'/%3E%3Cpath d='M168 44c0 30-18 48-48 48 0-30 18-48 48-48Z'/%3E%3Cpath d='M168 44c-10 16-22 26-38 34'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 220px 220px repeat,
+    radial-gradient(40rem 26rem at 12% 8%, oklch(0.95 0.05 138 / 0.8), transparent 64%),
+    radial-gradient(34rem 24rem at 92% 88%, oklch(0.96 0.05 96 / 0.75), transparent 62%),
+    linear-gradient(180deg, oklch(0.975 0.022 116) 0%, oklch(0.955 0.03 122) 100%);
+}
+
+.section-faq-bg {
+  background:
+    radial-gradient(38rem 24rem at 92% 4%, oklch(0.96 0.04 100 / 0.8), transparent 64%),
+    radial-gradient(32rem 22rem at 6% 96%, oklch(0.955 0.045 140 / 0.7), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, oklch(0.988 0.012 106) 100%);
+}
+
+.section-footer-bg {
+  background:
+    radial-gradient(46rem 26rem at 50% 120%, oklch(0.9 0.055 145 / 0.75), transparent 66%),
+    radial-gradient(30rem 20rem at 88% 0%, oklch(0.95 0.05 96 / 0.6), transparent 62%),
+    linear-gradient(180deg, oklch(0.972 0.022 118) 0%, oklch(0.945 0.032 124) 100%);
 }
 
 .section-reels-bg {
@@ -59,12 +142,28 @@
     linear-gradient(180deg, #ffffff 0%, oklch(0.988 0.007 96) 55%, oklch(0.975 0.012 110) 100%);
 }
 
-/* Soft warm wash for the diet-plans section, matching the reference palette */
+/* Diet plan cards: a visible green edge so they don't wash out on the sand band */
+.plan-card {
+  border: 1.5px solid oklch(0.42 0.085 147 / 0.45);
+  box-shadow:
+    0 22px 50px -34px rgba(39, 66, 48, 0.55),
+    inset 0 0 0 1px oklch(1 0 0 / 0.6);
+}
+
+.plan-card:hover {
+  border-color: oklch(0.42 0.085 147 / 0.8);
+}
+
+/* Diet plans: warm sand band with a terracotta wash and a deep-green edge,
+   so the section reads as its own room rather than more sage. */
 .diet-plans-bg {
   background:
-    radial-gradient(34rem 22rem at 8% 0%, oklch(0.93 0.05 95 / 0.7), transparent 65%),
-    radial-gradient(30rem 22rem at 94% 8%, oklch(0.92 0.045 138 / 0.55), transparent 62%),
-    linear-gradient(180deg, oklch(0.985 0.014 105) 0%, oklch(0.955 0.025 112) 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='1.4' cy='1.4' r='1.4' fill='%237a4a22' fill-opacity='0.10'/%3E%3C/svg%3E") 0 0 / 26px 26px repeat,
+    radial-gradient(34rem 20rem at 50% 0%, oklch(0.995 0.05 88 / 0.95), transparent 66%),
+    radial-gradient(44rem 26rem at 0% 12%, oklch(0.9 0.1 58 / 0.6), transparent 64%),
+    radial-gradient(38rem 26rem at 100% 18%, oklch(0.88 0.075 150 / 0.5), transparent 62%),
+    radial-gradient(46rem 28rem at 50% 112%, oklch(0.9 0.07 70 / 0.55), transparent 66%),
+    linear-gradient(170deg, oklch(0.975 0.035 88) 0%, oklch(0.945 0.045 80) 55%, oklch(0.965 0.03 92) 100%);
 }
 
 * { box-sizing: border-box; }

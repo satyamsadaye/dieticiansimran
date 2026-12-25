@@ -3,7 +3,7 @@ import { PhoneReveal } from '@/components/phone-reveal'
 
 export function SiteFooter({ destination }: { destination: string }) {
   return (
-    <footer className="w-full bg-background">
+    <footer className="section-footer-bg section-grain relative w-full overflow-hidden">
       <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div>

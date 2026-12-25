@@ -164,7 +164,7 @@ export function DietPlans({ destination }: { destination: string }) {
     <section
       id="diet-plans"
       aria-labelledby="diet-plans-title"
-      className="diet-plans-bg relative w-full scroll-mt-4 overflow-hidden border-y border-border/60 py-14 text-center sm:py-20"
+      className="diet-plans-bg section-grain relative w-full scroll-mt-4 overflow-hidden border-y border-border/60 py-14 text-center sm:py-20"
     >
       <div className="mx-auto w-full max-w-[92rem] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl">
@@ -218,7 +218,7 @@ export function DietPlans({ destination }: { destination: string }) {
                     key={plan.name}
                     data-plan-card
                     aria-label={`${plan.name} — ${plan.category}`}
-                    className="group/plan flex w-[16.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] border border-white/70 bg-[oklch(0.955_0.02_92)] shadow-[0_22px_50px_-34px_rgba(39,66,48,0.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(39,66,48,0.5)] sm:w-[16.8rem]"
+                    className="group/plan plan-card flex w-[16.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-[oklch(0.985_0.012_92)] transition duration-300 hover:-translate-y-1.5 sm:w-[16.8rem]"
                   >
                     <div className="p-2 pb-0">
                       <div

@@ -51,9 +51,9 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className="hero-wash relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 size-72 rounded-full bg-[oklch(0.88_0.1_130)] opacity-50 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 size-80 rounded-full bg-[oklch(0.9_0.12_95)] opacity-50 blur-3xl" />
+      <div className="hero-wash section-grain relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 size-72 rounded-full bg-[oklch(0.62_0.12_150)] opacity-50 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 size-80 rounded-full bg-[oklch(0.8_0.13_84)] opacity-40 blur-3xl" />
       <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-2 sm:px-8 sm:py-3">
         <a href="https://www.instagram.com/dietician_simran_kumawat/" className="flex items-center gap-3" aria-label="Simran Kumawat on Instagram">
           <span className="flex flex-col gap-0.5">
@@ -158,7 +158,7 @@ export default function Page() {
 
       <ProcessSection destination={paymentDestination} />
 
-      <div className="section-reels-bg w-full border-y border-border/60">
+      <div className="section-reels-bg section-grain w-full border-y border-border/60">
         <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
           <div className="w-full">
             <InstagramReelsCarousel />
