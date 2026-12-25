@@ -218,7 +218,7 @@ export function InstagramReelsCarousel() {
               key={`${post.slug}-${index < POST_COUNT ? 'a' : 'b'}`}
               className="group/card w-52 shrink-0 overflow-hidden rounded-[1.5rem] bg-card shadow-[0_18px_40px_-28px_rgba(39,66,48,0.55)] ring-1 ring-border transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_54px_-22px_rgba(39,66,48,0.6)] hover:ring-2 hover:ring-primary/35"
             >
-              <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
+              <div className="relative aspect-[7/10] overflow-hidden bg-secondary">
                 <a
                   href={postUrl}
                   target="_blank"
