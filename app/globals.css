@@ -53,7 +53,10 @@
 }
 
 .section-reels-bg {
-  background: oklch(0.955 0.032 122);
+  background:
+    radial-gradient(44rem 26rem at 88% 4%, oklch(0.965 0.02 350 / 0.5), transparent 70%),
+    radial-gradient(40rem 26rem at 8% 96%, oklch(0.97 0.026 118 / 0.6), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, oklch(0.988 0.007 96) 55%, oklch(0.975 0.012 110) 100%);
 }
 
 /* Soft warm wash for the diet-plans section, matching the reference palette */
@@ -191,11 +194,114 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   55%, 100% { background-position: -60% 0; }
 }
 
-/* Centered Instagram carousel (3 posts per view) with soft fades at both ends */
-.instagram-carousel-track {
-  padding-inline: 0.5rem;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0.625rem, #000 calc(100% - 0.625rem), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 0.625rem, #000 calc(100% - 0.625rem), transparent 100%);
+/* Reel showcase: upright row of phone-framed reels, centered card full size, neighbours stepped back and tilted outward */
+.reels-track {
+  --reel-w: clamp(8.25rem, 14.5vw, 12rem);
+  --reel-r: calc(var(--reel-w) * 0.105);
+  --reel-bezel: max(0.18rem, calc(var(--reel-w) * 0.018));
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+.reel-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--reel-w);
+  aspect-ratio: 9 / 16;
+  margin-inline: calc(var(--reel-w) * 0.055);
+  scroll-snap-align: center;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--r, 0deg)) scale(var(--s, 1));
+  opacity: var(--o, 1);
+  will-change: transform, opacity;
+}
+
+.reel-frame {
+  position: absolute;
+  inset: calc(var(--reel-bezel) * -1);
+  border-radius: calc(var(--reel-r) + var(--reel-bezel));
+  background: linear-gradient(160deg, #3a4540 0%, #0a0f0d 26%, #121917 62%, #303b36 100%);
+  box-shadow:
+    0 32px 58px -28px rgba(8, 20, 14, 0.62),
+    0 10px 22px -14px rgba(8, 20, 14, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  transition: opacity 450ms ease;
+  pointer-events: none;
+}
+
+.reel-card.is-center .reel-frame {
+  opacity: 1;
+}
+
+.reel-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--reel-r);
+  background: oklch(0.9 0.02 110);
+  box-shadow: 0 22px 40px -28px rgba(15, 32, 22, 0.5);
+  transition: box-shadow 450ms ease;
+  isolation: isolate;
+}
+
+.reel-card.is-center .reel-screen {
+  box-shadow: 0 34px 60px -30px rgba(8, 20, 14, 0.55);
+}
+
+.reel-screen:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.reel-phone-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.reel-card.is-center .reel-phone-ui {
+  opacity: 1;
+}
+
+.reel-island {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--reel-w) * 0.04);
+  transform: translateX(-50%);
+  width: 25%;
+  height: calc(var(--reel-w) * 0.058);
+  border-radius: 9999px;
+  background: #050807;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.reel-island::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 16%;
+  width: calc(var(--reel-w) * 0.013);
+  height: calc(var(--reel-w) * 0.013);
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #2a3c58, #05070b 72%);
+}
+
+@media (max-width: 639px) {
+  .reels-track {
+    --reel-w: clamp(7.75rem, 40vw, 9.5rem);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
 }
 
 .payment-cta:hover {
@@ -244,4 +350,5 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   .glow-frame::before { animation: none; opacity: 0.55; }
   .sheen-sweep::after { animation: none; opacity: 0; }
   .cta-arrow, .cta-arrow-down, .hero-arrow { animation: none; }
+  .reel-frame, .reel-screen, .reel-phone-ui { transition: none; }
 }

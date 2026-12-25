@@ -1,7 +1,8 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useRef } from 'react'
-import { ArrowLeft, ArrowRight, ExternalLink, Play, type LucideProps } from 'lucide-react'
+import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
+import { ArrowLeft, ArrowRight, type LucideProps } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 function InstagramIcon({ size = 24, ...props }: LucideProps) {
@@ -29,132 +30,239 @@ const instagramPosts = [
   {
     kind: 'Reel',
     slug: 'reel/DeMtKuAvA4Z',
-    thumbnail: '/images/instagram/thumb-1.jpg',
+    thumbnail: '/images/instagram/reels/reel-1.jpg?v=4',
     label: 'Instagram Reel one by Simran Kumawat',
   },
   {
     kind: 'Post',
     slug: 'p/Df4_PlxD_Nt',
-    thumbnail: '/images/instagram/thumb-2.jpg',
+    thumbnail: '/images/instagram/reels/reel-2.jpg?v=4',
     label: 'Instagram post by Simran Kumawat',
   },
   {
     kind: 'Reel',
     slug: 'reel/DcblrXOP25_',
-    thumbnail: '/images/instagram/thumb-3.jpg',
+    thumbnail: '/images/instagram/reels/reel-3.jpg?v=4',
     label: 'Instagram Reel two by Simran Kumawat',
   },
   {
     kind: 'Reel',
     slug: 'reel/DdCOMxDoFc5',
-    thumbnail: '/images/instagram/thumb-4.jpg',
+    thumbnail: '/images/instagram/reels/reel-4.jpg?v=4',
     label: 'Instagram Reel three by Simran Kumawat',
   },
   {
     kind: 'Reel',
     slug: 'reel/DbA7Gnpox3F',
-    thumbnail: '/images/instagram/thumb-5.jpg',
+    thumbnail: '/images/instagram/reels/reel-5.jpg?v=4',
     label: 'Instagram Reel four by Simran Kumawat',
   },
   {
     kind: 'Reel',
     slug: 'reel/DbjED6goIK7',
-    thumbnail: '/images/instagram/thumb-6.jpg',
+    thumbnail: '/images/instagram/reels/reel-6.jpg?v=4',
     label: 'Instagram Reel five by Simran Kumawat',
   },
 ]
 
 const POST_COUNT = instagramPosts.length
-// Second copy of the posts makes the loop seamless when the first set scrolls out.
+// First card of the second copy sits centred on load, so the strip can loop both ways.
+const INITIAL_INDEX = POST_COUNT
 const carouselPosts = [...instagramPosts, ...instagramPosts]
-// One card hop every 5 seconds, like shuffling a deck.
 const STEP_INTERVAL = 5000
+const IDLE_RECENTER_MS = 180
 
-function getStepWidth(track: HTMLDivElement) {
-  const first = track.children[0] as HTMLElement | undefined
-  const second = track.children[1] as HTMLElement | undefined
-  return first && second ? second.offsetLeft - first.offsetLeft : 0
-}
+type Depth = { scale: number; opacity: number; rotate: number; z: number }
 
-function getLoopWidth(track: HTMLDivElement) {
-  const first = track.children[0] as HTMLElement | undefined
-  const clone = track.children[POST_COUNT] as HTMLElement | undefined
-  return first && clone ? clone.offsetLeft - first.offsetLeft : 0
-}
+// Upright row: the centered card is full size and gets the phone frame;
+// neighbours step back, fade out toward the edges, and tilt slightly to their own side.
+function depthFor(offset: number): Depth {
+  const distance = Math.abs(offset)
+  const direction = offset === 0 ? 0 : offset > 0 ? 1 : -1
+  let scale: number
+  let opacity: number
+  let rotate: number
 
-// Instant one-card jump, wrapping around the duplicated set.
-function jumpCards(track: HTMLDivElement, direction: -1 | 1) {
-  const step = getStepWidth(track)
-  const loopWidth = getLoopWidth(track)
-  if (step <= 0 || loopWidth <= 0) return
+  if (distance === 0) {
+    scale = 1
+    opacity = 1
+    rotate = 0
+  } else if (distance <= 1) {
+    scale = 1 - 0.1 * distance
+    opacity = 1
+    rotate = direction * 4 * distance
+  } else if (distance <= 2) {
+    scale = 0.9 - 0.08 * (distance - 1)
+    opacity = 0.95 - 0.2 * (distance - 1)
+    rotate = direction * (4 + (distance - 1) * 3)
+  } else if (distance <= 3) {
+    scale = 0.82 - 0.06 * (distance - 2)
+    opacity = 0.75 - 0.25 * (distance - 2)
+    rotate = direction * (7 + (distance - 2) * 2)
+  } else {
+    scale = 0.76
+    opacity = Math.max(0, 0.5 - (distance - 3) * 0.3)
+    rotate = direction * 9
+  }
 
-  let next = track.scrollLeft + direction * step
-  if (next >= loopWidth) next -= loopWidth
-  else if (next < 0) next += loopWidth
-  track.scrollLeft = next
+  return { scale, opacity, rotate, z: Math.max(1, Math.round(40 - distance * 10)) }
 }
 
 export function InstagramReelsCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
+  const goRef = useRef<(direction: -1 | 1) => void>(() => {})
+  const focusCardRef = useRef<(index: number) => void>(() => {})
   const hoveringRef = useRef(false)
   const focusedRef = useRef(false)
   const touchingRef = useRef(false)
   const resumeAtRef = useRef(0)
 
-  function scrollTrack(direction: -1 | 1) {
-    const track = trackRef.current
-    if (!track) return
-    resumeAtRef.current = performance.now() + STEP_INTERVAL
-    jumpCards(track, direction)
-  }
-
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const items = Array.from(track.children) as HTMLElement[]
+    if (items.length === 0) return
 
-    let rafId = 0
-    let lastStepAt = performance.now()
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let nearest = INITIAL_INDEX
+    let idleTimer = 0
+
+    const update = () => {
+      const centerX = track.getBoundingClientRect().left + track.clientWidth / 2
+      const offsets: number[] = []
+      let bestIndex = nearest
+      let bestAbs = Infinity
+
+      for (let i = 0; i < items.length; i++) {
+        const rect = items[i].getBoundingClientRect()
+        const width = items[i].offsetWidth || 1
+        const offset = (rect.left + rect.width / 2 - centerX) / width
+        offsets.push(offset)
+        const abs = Math.abs(offset)
+        if (abs < bestAbs) {
+          bestAbs = abs
+          bestIndex = i
+        }
+      }
+
+      nearest = bestIndex
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i]
+        const depth = depthFor(offsets[i])
+        item.style.setProperty('--s', depth.scale.toFixed(4))
+        item.style.setProperty('--o', depth.opacity.toFixed(3))
+        item.style.setProperty('--r', `${depth.rotate.toFixed(2)}deg`)
+        item.style.zIndex = String(depth.z)
+        item.classList.toggle('is-center', i === bestIndex)
+      }
+    }
+
+    const scrollToIndex = (index: number, behavior: ScrollBehavior) => {
+      const item = items[Math.min(items.length - 1, Math.max(0, index))]
+      const left = item.offsetLeft + item.offsetWidth / 2 - track.clientWidth / 2
+      track.scrollTo({ left, behavior: reduceMotion ? 'auto' : behavior })
+    }
+
+    // Jump the strip by a whole loop while keeping the same card centred, so the scroll never hits an end.
+    const shiftCenter = (shift: number) => {
+      const from = items[nearest]
+      const to = items[nearest + shift]
+      if (!from || !to) return
+      track.scrollLeft += to.offsetLeft - from.offsetLeft
+      update()
+    }
+
+    const go = (direction: -1 | 1) => {
+      resumeAtRef.current = performance.now() + STEP_INTERVAL
+      if (nearest > items.length - 4) shiftCenter(-POST_COUNT)
+      else if (nearest < 3) shiftCenter(POST_COUNT)
+      scrollToIndex(nearest + direction, 'smooth')
+    }
+
+    const focusCard = (index: number) => {
+      let delta = (((index - nearest) % POST_COUNT) + POST_COUNT) % POST_COUNT
+      if (delta > POST_COUNT / 2) delta -= POST_COUNT
+      if (delta === 0) return
+      resumeAtRef.current = performance.now() + STEP_INTERVAL
+      scrollToIndex(nearest + delta, 'smooth')
+    }
+
+    goRef.current = go
+    focusCardRef.current = focusCard
+
+    const start = items[INITIAL_INDEX]
+    if (start) {
+      track.scrollLeft = Math.max(0, start.offsetLeft + start.offsetWidth / 2 - track.clientWidth / 2)
+    }
+    update()
+
+    const onScroll = () => {
+      update()
+      window.clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => {
+        if (nearest > items.length - 4) shiftCenter(-POST_COUNT)
+        else if (nearest < 3) shiftCenter(POST_COUNT)
+      }, IDLE_RECENTER_MS)
+    }
+    track.addEventListener('scroll', onScroll, { passive: true })
+
+    const resizeObserver = new ResizeObserver(() => {
+      scrollToIndex(nearest, 'auto')
+      update()
+    })
+    resizeObserver.observe(track)
+
     let inView = true
-
-    const observer = new IntersectionObserver(
+    const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting
       },
       { threshold: 0.05 },
     )
-    observer.observe(track)
+    visibilityObserver.observe(track)
 
+    let rafId = 0
+    let lastStepAt = performance.now()
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick)
-
       const paused =
         !inView ||
         hoveringRef.current ||
         focusedRef.current ||
         touchingRef.current ||
-        now < resumeAtRef.current
+        now < resumeAtRef.current ||
+        reduceMotion
       if (paused) {
         lastStepAt = now
         return
       }
-
       if (now - lastStepAt < STEP_INTERVAL) return
       lastStepAt = now
-      jumpCards(track, 1)
+      go(1)
     }
-
     rafId = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(rafId)
-      observer.disconnect()
+      window.clearTimeout(idleTimer)
+      track.removeEventListener('scroll', onScroll)
+      resizeObserver.disconnect()
+      visibilityObserver.disconnect()
     }
   }, [])
 
+  const handleCardClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    const card = event.currentTarget.closest<HTMLElement>('[data-reel-card]')
+    if (!card || card.classList.contains('is-center')) return
+    event.preventDefault()
+    const index = Number(card.dataset.reelIndex)
+    if (Number.isFinite(index)) focusCardRef.current(index)
+  }
+
   return (
-    <section className="relative mx-auto w-full max-w-4xl" aria-labelledby="instagram-carousel-title">
-      <div className="mb-7 flex items-end justify-between gap-4 text-left">
+    <section className="relative mx-auto w-full max-w-5xl" aria-labelledby="instagram-carousel-title">
+      <div className="mb-3 flex items-end justify-between gap-4 text-left sm:mb-4">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/80 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary shadow-[0_8px_20px_-16px_rgba(39,66,48,0.6)] backdrop-blur">
             <span className="flex size-5 items-center justify-center rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
@@ -168,22 +276,32 @@ export function InstagramReelsCarousel() {
           <p className="mt-2 text-sm text-muted-foreground sm:text-base">Small habits, everyday food, and a few things I get asked a lot.</p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <Button type="button" variant="outline" size="icon-lg" aria-label="Scroll Instagram posts left" aria-controls="instagram-posts-track" onClick={() => scrollTrack(-1)}>
+          <Button type="button" variant="outline" size="icon-lg" aria-label="Previous Instagram reel" aria-controls="instagram-reels-track" onClick={() => goRef.current(-1)}>
             <ArrowLeft aria-hidden="true" />
           </Button>
-          <Button type="button" variant="outline" size="icon-lg" aria-label="Scroll Instagram posts right" aria-controls="instagram-posts-track" onClick={() => scrollTrack(1)}>
+          <Button type="button" variant="outline" size="icon-lg" aria-label="Next Instagram reel" aria-controls="instagram-reels-track" onClick={() => goRef.current(1)}>
             <ArrowRight aria-hidden="true" />
           </Button>
         </div>
       </div>
+
       <div
-        id="instagram-posts-track"
+        id="instagram-reels-track"
         ref={trackRef}
-        className="instagram-carousel-track no-scrollbar flex gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="reels-track no-scrollbar relative flex w-full snap-x snap-mandatory items-end overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x pb-10 pt-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:pb-12"
         role="region"
-        aria-label="Instagram posts carousel"
         aria-roledescription="carousel"
+        aria-label="Instagram reels"
         tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault()
+            goRef.current(-1)
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault()
+            goRef.current(1)
+          }
+        }}
         onMouseEnter={() => {
           hoveringRef.current = true
         }}
@@ -212,45 +330,37 @@ export function InstagramReelsCarousel() {
       >
         {carouselPosts.map((post, index) => {
           const postUrl = `https://www.instagram.com/${post.slug}/`
+          const initialDepth = depthFor(index - INITIAL_INDEX)
 
           return (
             <article
               key={`${post.slug}-${index < POST_COUNT ? 'a' : 'b'}`}
-              className="group/card w-52 shrink-0 overflow-hidden rounded-[1.5rem] bg-card shadow-[0_18px_40px_-28px_rgba(39,66,48,0.55)] ring-1 ring-border transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_54px_-22px_rgba(39,66,48,0.6)] hover:ring-2 hover:ring-primary/35"
+              data-reel-card
+              data-reel-index={index}
+              className={`reel-card group ${index === INITIAL_INDEX ? 'is-center' : ''}`}
+              style={{ '--s': initialDepth.scale, '--o': initialDepth.opacity, '--r': `${initialDepth.rotate}deg`, zIndex: initialDepth.z } as CSSProperties}
             >
-              <div className="relative aspect-[7/12] overflow-hidden bg-secondary">
-                <a
-                  href={postUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${post.label}: watch on Instagram`}
-                  className="group block size-full"
-                >
-                  <img
-                    src={post.thumbnail}
-                    alt={post.label}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                  <span className="pointer-events-none absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg backdrop-blur-sm transition duration-300 group-hover:scale-110" aria-hidden="true">
-                    <Play size={17} fill="currentColor" />
-                  </span>
-                </a>
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-10 items-center gap-1.5 bg-gradient-to-b from-black/55 to-transparent px-2.5" aria-hidden="true">
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white/90 text-primary">
-                    <InstagramIcon size={11} />
-                  </span>
-                  <span className="truncate text-[0.68rem] font-semibold text-white drop-shadow">dietician_simran_kumawat</span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-2 p-2.5">
-                <span className="rounded-full bg-secondary px-2.5 py-1 text-[0.68rem] font-semibold text-secondary-foreground">{post.kind}</span>
-                <a href={postUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[0.68rem] font-semibold text-primary underline-offset-4 hover:underline">
-                  View post <ExternalLink size={12} aria-hidden="true" />
-                </a>
-              </div>
+              <span aria-hidden="true" className="reel-frame" />
+              <a
+                href={postUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={post.label}
+                onClick={handleCardClick}
+                className="reel-screen group/screen"
+              >
+                <img
+                  src={post.thumbnail}
+                  alt={post.label}
+                  loading={index === INITIAL_INDEX ? 'eager' : 'lazy'}
+                  decoding="async"
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 size-full object-cover"
+                />
+                <span aria-hidden="true" className="reel-phone-ui">
+                  <span className="reel-island" />
+                </span>
+              </a>
             </article>
           )
         })}
