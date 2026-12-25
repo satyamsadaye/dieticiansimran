@@ -1,4 +1,4 @@
-import { Apple, ArrowUpRight, AtSign, Check, CreditCard, Flower2, Landmark, LockKeyhole, Medal, Smartphone } from 'lucide-react'
+import { Apple, ArrowUpRight, AtSign, Check, Flower2, Landmark, LockKeyhole, Medal } from 'lucide-react'
 import { InstagramReelsCarousel } from '@/components/reels-carousel'
 import { CouponCode } from '@/components/coupon-code'
 import { IntroVideoNote } from '@/components/intro-video-note'
@@ -55,10 +55,20 @@ export default function Page() {
             <a href={paymentDestination} aria-label="Book consultation via Razorpay" className="payment-cta flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-4 text-base font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Book Consultation <ArrowUpRight size={20} /></a>
           </div>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-[0.7rem] leading-relaxed text-muted-foreground"><LockKeyhole size={11} /> Secure checkout powered by Razorpay</p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2" aria-label="Accepted payment methods">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><Smartphone size={13} className="text-green-600" /> UPI</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><CreditCard size={13} className="text-blue-600" /> Cards</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><Landmark size={13} className="text-amber-600" /> Net banking</span>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5" aria-label="Accepted payment methods">
+            <span className="inline-flex h-6 items-center rounded border border-border bg-white px-2">
+              <img src="/images/payments/upi.svg" alt="UPI" className="h-3 w-auto" />
+            </span>
+            <span className="inline-flex h-6 items-center rounded border border-border bg-white px-2">
+              <img src="/images/payments/visa.svg" alt="Visa" className="h-2.5 w-auto" />
+            </span>
+            <span className="inline-flex h-6 items-center rounded border border-border bg-white px-2">
+              <img src="/images/payments/mastercard.svg" alt="Mastercard" className="h-3.5 w-auto" />
+            </span>
+            <span className="inline-flex h-6 items-center gap-1 rounded border border-border bg-white px-2 text-[0.55rem] font-semibold text-slate-700">
+              <Landmark size={10} className="text-slate-700" />
+              Net Banking
+            </span>
           </div>
           <CouponCode code="Diet20" />
           </div>
