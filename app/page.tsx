@@ -55,13 +55,10 @@ export default function Page() {
             <a href={paymentDestination} aria-label="Book consultation via Razorpay" className="payment-cta flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-4 text-base font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Book Consultation <ArrowUpRight size={20} /></a>
           </div>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-[0.7rem] leading-relaxed text-muted-foreground"><LockKeyhole size={11} /> Secure checkout powered by Razorpay</p>
-          <div className="mt-4">
-            <p className="text-[0.65rem] font-semibold uppercase leading-4 tracking-[0.14em] text-muted-foreground">Choose how to pay</p>
-            <div className="mt-2 flex flex-wrap gap-2" aria-label="Accepted payment methods">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><Smartphone size={13} /> UPI</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><CreditCard size={13} /> Cards</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><Landmark size={13} /> Net banking</span>
-            </div>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2" aria-label="Accepted payment methods">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><Smartphone size={13} className="text-green-600" /> UPI</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><CreditCard size={13} className="text-blue-600" /> Cards</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-[0.7rem] font-medium leading-none"><Landmark size={13} className="text-amber-600" /> Net banking</span>
           </div>
           <CouponCode code="Diet20" />
           </div>
