@@ -1,7 +1,10 @@
 ﻿'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
+
+// Position the strip before the first paint (client only, so SSR doesn't warn).
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 import { ArrowLeft, ArrowRight, type LucideProps } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -117,7 +120,7 @@ export function InstagramReelsCarousel() {
   const touchingRef = useRef(false)
   const resumeAtRef = useRef(0)
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const track = trackRef.current
     if (!track) return
     const items = Array.from(track.children) as HTMLElement[]
@@ -190,11 +193,55 @@ export function InstagramReelsCarousel() {
     goRef.current = go
     focusCardRef.current = focusCard
 
-    const start = items[INITIAL_INDEX]
-    if (start) {
-      track.scrollLeft = Math.max(0, start.offsetLeft + start.offsetWidth / 2 - track.clientWidth / 2)
+    // Centre a card by measuring real geometry (rects), not offsetLeft — offsetLeft is
+    // relative to the offsetParent and reads 0 before the stylesheet has laid the strip out.
+    // Returns false when the cards have no width yet, so callers can retry.
+    const centerOn = (index: number) => {
+      const item = items[Math.min(items.length - 1, Math.max(0, index))]
+      if (!item || !item.offsetWidth || !track.clientWidth) return false
+      const trackRect = track.getBoundingClientRect()
+      const itemRect = item.getBoundingClientRect()
+      const delta = itemRect.left + itemRect.width / 2 - (trackRect.left + track.clientWidth / 2)
+      const target = Math.max(0, track.scrollLeft + delta)
+      // Snap is suspended for the jump, otherwise the browser snaps back to the first
+      // card and the strip opens at the start.
+      track.style.scrollSnapType = 'none'
+      track.scrollLeft = target
+      void track.offsetWidth
+      track.style.scrollSnapType = ''
+      return true
     }
+
+    // Keep re-asserting the centre for a few frames until the layout is stable, so a
+    // late stylesheet, font swap or image decode can never leave it off-centre.
+    // Stops the moment the visitor touches the strip, so it never fights a scroll.
+    let settleUntil = performance.now() + 1200
+    let settleRaf = 0
+    let settled = false
+    const settle = () => {
+      if (settled || performance.now() > settleUntil) return
+      if (centerOn(INITIAL_INDEX)) update()
+      settleRaf = requestAnimationFrame(settle)
+    }
+    const stopSettle = () => {
+      settled = true
+      cancelAnimationFrame(settleRaf)
+    }
+    track.addEventListener('pointerdown', stopSettle, { passive: true })
+    track.addEventListener('touchstart', stopSettle, { passive: true })
+    track.addEventListener('wheel', stopSettle, { passive: true })
+
+    centerOn(INITIAL_INDEX)
     update()
+    settleRaf = requestAnimationFrame(settle)
+
+    // Re-centre once web fonts / images settle the layout, so the card is never left off-centre.
+    const recenter = () => {
+      if (centerOn(nearest)) update()
+    }
+    if (document.readyState === 'complete') recenter()
+    else window.addEventListener('load', recenter, { once: true })
+    document.fonts?.ready.then(recenter).catch(() => {})
 
     const onScroll = () => {
       update()
@@ -207,7 +254,7 @@ export function InstagramReelsCarousel() {
     track.addEventListener('scroll', onScroll, { passive: true })
 
     const resizeObserver = new ResizeObserver(() => {
-      scrollToIndex(nearest, 'auto')
+      centerOn(nearest)
       update()
     })
     resizeObserver.observe(track)
@@ -244,7 +291,12 @@ export function InstagramReelsCarousel() {
 
     return () => {
       cancelAnimationFrame(rafId)
+      cancelAnimationFrame(settleRaf)
       window.clearTimeout(idleTimer)
+      window.removeEventListener('load', recenter)
+      track.removeEventListener('pointerdown', stopSettle)
+      track.removeEventListener('touchstart', stopSettle)
+      track.removeEventListener('wheel', stopSettle)
       track.removeEventListener('scroll', onScroll)
       resizeObserver.disconnect()
       visibilityObserver.disconnect()
@@ -352,7 +404,7 @@ export function InstagramReelsCarousel() {
                 <img
                   src={post.thumbnail}
                   alt={post.label}
-                  loading={index === INITIAL_INDEX ? 'eager' : 'lazy'}
+                  loading={Math.abs(index - INITIAL_INDEX) <= 2 ? 'eager' : 'lazy'}
                   decoding="async"
                   draggable={false}
                   className="pointer-events-none absolute inset-0 size-full object-cover"
@@ -365,6 +417,25 @@ export function InstagramReelsCarousel() {
           )
         })}
       </div>
+      {/* Runs during parse, before first paint: centres the middle card so the strip
+          never flashes at the start while React is still hydrating. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){try{
+var t=document.getElementById('instagram-reels-track');
+if(!t)return;
+var c=t.children[${INITIAL_INDEX}];
+if(!c)return;
+var tr=t.getBoundingClientRect(),cr=c.getBoundingClientRect();
+if(!tr.width||!cr.width)return;
+var target=Math.max(0,t.scrollLeft+cr.left+cr.width/2-(tr.left+t.clientWidth/2));
+t.style.scrollSnapType='none';
+t.scrollLeft=target;
+void t.offsetWidth;
+t.style.scrollSnapType='';
+}catch(e){}})();`,
+        }}
+      />
     </section>
   )
 }

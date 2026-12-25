@@ -48,7 +48,7 @@ export function BookingCalendar({ destination }: BookingCalendarProps) {
   }
 
   return (
-    <aside className="w-full self-start rounded-[1.75rem] border border-border bg-card p-5 text-left shadow-[0_24px_60px_-40px_rgba(39,66,48,0.45)] lg:max-w-[21rem]">
+    <aside className="w-full self-start rounded-[1.75rem] border border-border bg-card p-5 text-left shadow-[0_24px_60px_-40px_rgba(39,66,48,0.45)] xl:max-w-[21rem]">
       <h3 className="font-sans text-xl font-semibold leading-tight">Book an Appointment</h3>
 
       <div className="mt-4 flex items-center justify-between">

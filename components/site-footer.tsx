@@ -5,8 +5,8 @@ export function SiteFooter({ destination }: { destination: string }) {
   return (
     <footer className="section-footer-bg section-grain relative w-full overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[oklch(0.86_0.11_84/0.75)] to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-10 size-56 rounded-full bg-[oklch(0.78_0.12_84/0.16)] blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-8 size-56 rounded-full bg-[oklch(0.55_0.09_150/0.22)] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-10 size-56 rounded-full bg-[radial-gradient(circle,oklch(0.78_0.12_84/0.16)_0%,oklch(0.78_0.12_84/0.08)_42%,transparent_72%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-8 size-56 rounded-full bg-[radial-gradient(circle,oklch(0.55_0.09_150/0.22)_0%,oklch(0.55_0.09_150/0.11)_42%,transparent_72%)]" />
 
       <div className="relative mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.8fr)_minmax(0,1fr)] md:gap-12">

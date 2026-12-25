@@ -52,8 +52,10 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <div className="hero-wash section-grain relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 size-72 rounded-full bg-[oklch(0.62_0.12_150)] opacity-50 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 size-80 rounded-full bg-[oklch(0.8_0.13_84)] opacity-40 blur-3xl" />
+      {/* Soft glows as radial gradients, not filter:blur — iOS Safari rasterises a
+          blurred layer as an opaque white box over the hero on some devices. */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 size-72 rounded-full bg-[radial-gradient(circle,oklch(0.62_0.12_150/0.5)_0%,oklch(0.62_0.12_150/0.26)_42%,transparent_72%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 size-80 rounded-full bg-[radial-gradient(circle,oklch(0.8_0.13_84/0.4)_0%,oklch(0.8_0.13_84/0.2)_42%,transparent_72%)]" />
       <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-2 sm:px-8 sm:py-3">
         <a href="https://www.instagram.com/dietician_simran_kumawat/" className="flex items-center gap-3" aria-label="Simran Kumawat on Instagram">
           <span className="flex flex-col gap-0.5">

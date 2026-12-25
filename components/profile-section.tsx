@@ -18,7 +18,7 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
       </div>
       <div className="relative mx-auto w-full max-w-[92rem] px-5 sm:px-8">
       <CredentialStrip />
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,22rem)] lg:gap-12">
+      <div className="grid gap-8 xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,22rem)] xl:gap-12">
         {/* Portrait + contact */}
         <div className="flex flex-col gap-5">
           <div className="relative">
@@ -44,7 +44,7 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Phone size={13} aria-hidden="true" />
               </span>
-              <PhoneReveal />
+              <PhoneReveal tone="light" />
             </li>
             <li className="flex items-center gap-2.5">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -107,7 +107,7 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
         </div>
 
         {/* Booking */}
-        <div className="flex justify-center lg:justify-end">
+        <div className="flex justify-center xl:justify-end">
           <BookingCalendar destination={destination} />
         </div>
       </div>
