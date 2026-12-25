@@ -26,6 +26,8 @@ type DietPlan = {
   description: string
   icon: LucideIcon
   poster: { from: string; to: string; accent: string }
+  image: string
+  imageAlt: string
 }
 
 const DIET_PLANS: DietPlan[] = [
@@ -37,6 +39,8 @@ const DIET_PLANS: DietPlan[] = [
       'Lose weight the sustainable way. A personalised plan that fits your routine — no starving, no crash diets.',
     icon: Scale,
     poster: { from: '#c98c7e', to: '#a8695b', accent: '#f0c9b8' },
+    image: '/images/diet-plans/weight-loss.jpg',
+    imageAlt: 'A colourful bowl of grains, roasted vegetables and fresh salad for sustainable weight loss',
   },
   {
     name: 'The Sugar-Balance Plan',
@@ -46,6 +50,8 @@ const DIET_PLANS: DietPlan[] = [
       'Take charge of your blood sugar with balanced meals, smart swaps and eating habits that fit real life.',
     icon: Droplets,
     poster: { from: '#7fa487', to: '#5c8068', accent: '#cfe0cf' },
+    image: '/images/diet-plans/diabetes-care.jpg',
+    imageAlt: 'A traditional Indian thali with chapati, dal, curd and seasonal vegetables portioned for balanced blood sugar',
   },
   {
     name: 'The PCOS Harmony Plan',
@@ -55,6 +61,8 @@ const DIET_PLANS: DietPlan[] = [
       'Support your hormones, energy and cycles with food-first nutrition made for everyday Indian kitchens.',
     icon: Flower2,
     poster: { from: '#bb8fa9', to: '#966b87', accent: '#ecd5e3' },
+    image: '/images/diet-plans/pcos-care.jpg',
+    imageAlt: 'A chickpea and roasted pumpkin salad with seeds and leafy greens for PCOS and hormonal health',
   },
   {
     name: 'The PressurePro Plan',
@@ -64,6 +72,8 @@ const DIET_PLANS: DietPlan[] = [
       'Say goodbye to high blood pressure with a heart-friendly diet, less salt and steady lifestyle changes.',
     icon: HeartPulse,
     poster: { from: '#c98374', to: '#a45e52', accent: '#f2cfc2' },
+    image: '/images/diet-plans/hypertension.jpg',
+    imageAlt: 'A vibrant beetroot salad with leafy greens and lemon for a heart-healthy, low-salt diet',
   },
   {
     name: 'The Liver-It-Up Plan',
@@ -73,6 +83,8 @@ const DIET_PLANS: DietPlan[] = [
       'Care for your liver with a balanced diet, hydration and daily habits that help you feel lighter and brighter.',
     icon: ShieldCheck,
     poster: { from: '#a3ad72', to: '#7d8a52', accent: '#dfe3bb' },
+    image: '/images/diet-plans/liver-care.jpg',
+    imageAlt: 'Fresh organic beetroots and carrots at a market, liver-friendly foods rich in antioxidants',
   },
   {
     name: 'The Beauty Glow Plan',
@@ -82,6 +94,8 @@ const DIET_PLANS: DietPlan[] = [
       'Healthy skin and hair begin on your plate. Nourishing meals that help you glow from the inside out.',
     icon: Sparkles,
     poster: { from: '#d5a874', to: '#b38551', accent: '#f3dcb9' },
+    image: '/images/diet-plans/skin-hair.jpg',
+    imageAlt: 'Oranges and ripe avocado, vitamin C and healthy fats for glowing skin and strong hair',
   },
   {
     name: 'The Maternity Nutrition Plan',
@@ -91,6 +105,8 @@ const DIET_PLANS: DietPlan[] = [
       'For a healthy motherhood journey. Eat well through every stage of pregnancy — for you and your baby.',
     icon: Baby,
     poster: { from: '#cd948c', to: '#aa7069', accent: '#f0d4cd' },
+    image: '/images/diet-plans/maternity-care.jpg',
+    imageAlt: 'An expectant mother preparing a fresh salad in a bright kitchen for maternity nutrition',
   },
   {
     name: 'The Gut-Reset Plan',
@@ -100,6 +116,8 @@ const DIET_PLANS: DietPlan[] = [
       'Calm bloating, support digestion and feel lighter with gut-friendly meals made for Indian kitchens.',
     icon: Leaf,
     poster: { from: '#7fa9a0', to: '#5c8a81', accent: '#cfe5df' },
+    image: '/images/diet-plans/gut-health.jpg',
+    imageAlt: 'A bowl of yogurt with blueberries, chia seeds and walnuts for gut-friendly probiotics and fibre',
   },
 ]
 
@@ -134,7 +152,8 @@ export function DietPlans({ destination }: { destination: string }) {
     const track = trackRef.current
     if (!track) return
     const card = track.querySelector<HTMLElement>('[data-plan-card]')
-    const step = card ? card.offsetWidth + CARD_GAP : Math.round(track.clientWidth * 0.8)
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || CARD_GAP
+    const step = card ? card.offsetWidth + gap : Math.round(track.clientWidth * 0.8)
     track.scrollBy({ left: direction * step, behavior: 'smooth' })
   }
 
@@ -199,42 +218,46 @@ export function DietPlans({ destination }: { destination: string }) {
                     key={plan.name}
                     data-plan-card
                     aria-label={`${plan.name} — ${plan.category}`}
-                    className="group/plan flex w-[16.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] border border-white/70 bg-[oklch(0.955_0.02_92)] shadow-[0_22px_50px_-34px_rgba(39,66,48,0.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(39,66,48,0.5)] sm:w-[18.5rem]"
+                    className="group/plan flex w-[16.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] border border-white/70 bg-[oklch(0.955_0.02_92)] shadow-[0_22px_50px_-34px_rgba(39,66,48,0.55)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(39,66,48,0.5)] sm:w-[16.8rem]"
                   >
                     <div className="p-2 pb-0">
                       <div
-                        className="relative h-52 overflow-hidden rounded-[1.35rem] sm:h-56"
+                        className="relative h-56 overflow-hidden rounded-[1.35rem] sm:h-60"
                         style={{
                           backgroundImage: `linear-gradient(145deg, ${plan.poster.from}, ${plan.poster.to})`,
                         }}
                       >
-                        <div
-                          aria-hidden="true"
-                          className="absolute -left-10 -top-12 size-36 rounded-full border-[16px] border-white/10"
+                        <img
+                          src={plan.image}
+                          alt={plan.imageAlt}
+                          width={900}
+                          height={720}
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute inset-0 size-full object-cover transition duration-500 ease-out group-hover/plan:scale-[1.06]"
                         />
                         <div
                           aria-hidden="true"
-                          className="absolute -bottom-12 -right-8 size-36 rounded-full opacity-25 blur-2xl"
-                          style={{ backgroundColor: plan.poster.accent }}
+                          className="absolute inset-0 bg-gradient-to-t from-[#24130b]/75 via-[#24130b]/10 to-black/20"
                         />
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 opacity-[0.12] [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:14px_14px]"
+                          className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#24130b]/60 to-transparent"
                         />
 
                         <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[0.56rem] font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_18px_-10px_rgba(0,0,0,0.7)]">
                           <TicketPercent size={10} aria-hidden="true" /> 20% off · Diet20
                         </span>
 
-                        <div className="absolute bottom-3.5 left-3.5 flex size-20 -rotate-3 items-center justify-center rounded-[1.2rem] border border-white/50 bg-[#fdf6ea] shadow-[0_18px_34px_-18px_rgba(44,24,16,0.65)] transition duration-300 group-hover/plan:-rotate-1 group-hover/plan:scale-[1.04]">
-                          <Icon size={38} strokeWidth={1.6} className="text-primary" aria-hidden="true" />
+                        <div className="absolute bottom-3 left-3 flex size-[1.75rem] -rotate-3 items-center justify-center rounded-[0.5rem] border border-white/60 bg-[#fdf6ea] shadow-[0_8px_16px_-10px_rgba(44,24,16,0.55)] transition duration-300 group-hover/plan:-rotate-1 group-hover/plan:scale-[1.06]">
+                          <Icon size={13} strokeWidth={2} className="text-primary" aria-hidden="true" />
                         </div>
 
                         <div className="absolute right-3 top-11 flex flex-col items-end gap-1.5 sm:right-4">
                           <span className="-rotate-1 rounded-md bg-[#fdf6ea] px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#6a4535] shadow-[0_8px_16px_-10px_rgba(0,0,0,0.6)]">
                             {plan.label}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 font-serif text-base font-semibold leading-none text-[#fdf6ea]">
+                          <span className="inline-flex items-center gap-1.5 font-serif text-base font-semibold leading-none text-[#fdf6ea] drop-shadow-[0_1px_5px_rgba(0,0,0,0.6)]">
                             <span className="h-px w-4 bg-current opacity-70" aria-hidden="true" />
                             with
                             <span className="h-px w-4 bg-current opacity-70" aria-hidden="true" />
@@ -242,7 +265,7 @@ export function DietPlans({ destination }: { destination: string }) {
                           <span className="rotate-1 rounded-md bg-[#fdf6ea] px-2.5 py-1 text-[0.56rem] font-bold uppercase tracking-[0.08em] text-[#6a4535] shadow-[0_8px_16px_-10px_rgba(0,0,0,0.6)]">
                             Dt Simran Kumawat
                           </span>
-                          <span className="mt-0.5 inline-flex items-center gap-1 text-[#fdf6ea]/90" aria-hidden="true">
+                          <span className="mt-0.5 inline-flex items-center gap-1 text-[#fdf6ea]/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)]" aria-hidden="true">
                             <span className="h-px w-5 bg-current opacity-50" />
                             <Heart size={9} fill="currentColor" />
                             <span className="h-px w-5 bg-current opacity-50" />
