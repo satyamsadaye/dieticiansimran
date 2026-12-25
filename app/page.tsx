@@ -150,15 +150,19 @@ export default function Page() {
       {/* Sentinel: the sticky bar appears once this scrolls past the top of the viewport */}
       <div id="hero-end" aria-hidden="true" className="h-px w-full" />
 
+
       <DietPlans destination={paymentDestination} />
+
 
       <div className="w-full text-left">
         <ProfileSection destination={paymentDestination} />
       </div>
 
+
       <ProcessSection destination={paymentDestination} />
 
-      <div className="section-reels-bg section-grain w-full border-y border-border/60">
+
+      <div className="section-reels-bg section-grain w-full">
         <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
           <div className="w-full">
             <InstagramReelsCarousel />
@@ -170,7 +174,9 @@ export default function Page() {
         </section>
       </div>
 
+
       <FaqSection />
+
 
       <SiteFooter destination={paymentDestination} />
 
