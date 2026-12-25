@@ -58,7 +58,7 @@ export function FaqSection() {
   const columns = [FAQS.slice(0, half), FAQS.slice(half)]
 
   return (
-    <section id="faq" className="section-faq-bg section-grain relative w-full overflow-hidden border-y border-border/60 py-10 sm:py-14" aria-labelledby="faq-title">
+    <section id="faq" className="section-faq-bg section-grain relative w-full overflow-hidden py-10 sm:py-14" aria-labelledby="faq-title">
       <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
         <div className="text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-primary/[0.07] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary">

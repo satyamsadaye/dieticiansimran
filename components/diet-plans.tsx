@@ -14,6 +14,7 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
+  Star,
   type LucideIcon,
 } from 'lucide-react'
 import { CouponCode } from '@/components/coupon-code'
@@ -27,6 +28,7 @@ type DietPlan = {
   poster: { from: string; to: string; accent: string }
   image: string
   imageAlt: string
+  ribbon?: string
 }
 
 const DIET_PLANS: DietPlan[] = [
@@ -34,6 +36,7 @@ const DIET_PLANS: DietPlan[] = [
     name: 'The Weight-Off Plan',
     category: 'Weight Loss',
     label: 'Weight Loss',
+    ribbon: 'Most taken',
     description:
       'Lose weight the sustainable way. A personalised plan that fits your routine — no starving, no crash diets.',
     icon: Scale,
@@ -163,7 +166,7 @@ export function DietPlans({ destination }: { destination: string }) {
     <section
       id="diet-plans"
       aria-labelledby="diet-plans-title"
-      className="diet-plans-bg section-grain relative w-full scroll-mt-4 overflow-hidden border-y border-border/60 py-14 text-center sm:py-20"
+      className="diet-plans-bg section-grain relative w-full scroll-mt-4 overflow-hidden py-14 text-center sm:py-20"
     >
       <div className="mx-auto w-full max-w-[92rem] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl">
@@ -218,6 +221,12 @@ export function DietPlans({ destination }: { destination: string }) {
                     aria-label={`${plan.name} — ${plan.category}`}
                     className="group/plan plan-card flex w-[16.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-[oklch(0.985_0.012_92)] transition duration-300 hover:-translate-y-1.5 sm:w-[16.8rem]"
                   >
+                    {plan.ribbon ? (
+                      <span className="plan-ribbon">
+                        <Star size={10} aria-hidden="true" />
+                        {plan.ribbon}
+                      </span>
+                    ) : null}
                     <div className="p-2 pb-0">
                       <div
                         className="relative h-56 overflow-hidden rounded-[1.35rem] sm:h-60"

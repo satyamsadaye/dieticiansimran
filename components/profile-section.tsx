@@ -10,7 +10,7 @@ type ProfileSectionProps = {
 
 export function ProfileSection({ destination }: ProfileSectionProps) {
   return (
-    <section id="about" className="section-about-bg section-grain relative w-full overflow-hidden border-b border-border/60 py-12 sm:py-16" aria-labelledby="about-simran-title">
+    <section id="about" className="section-about-bg section-grain relative w-full overflow-hidden py-12 sm:py-16" aria-labelledby="about-simran-title">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex items-center">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-primary/35" />
         <span className="mx-3 size-1.5 rounded-full bg-sun shadow-[0_0_0_3px_rgba(245,200,76,0.2)]" />
