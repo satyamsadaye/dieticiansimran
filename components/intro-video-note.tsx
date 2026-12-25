@@ -84,7 +84,7 @@ export function IntroVideoNote() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 text-left text-white">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white/80">A little note from me</p>
-          <p className="mt-1 whitespace-nowrap font-sans text-sm font-semibold">Let&apos;s make this yours.</p>
+          <p className="mt-1 whitespace-nowrap font-sans text-sm font-semibold">Let&apos;s make this yours. 🌻</p>
         </div>
       </div>
 
