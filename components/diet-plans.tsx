@@ -14,7 +14,6 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
-  TicketPercent,
   type LucideIcon,
 } from 'lucide-react'
 import { CouponCode } from '@/components/coupon-code'
@@ -184,8 +183,7 @@ export function DietPlans({ destination }: { destination: string }) {
           </div>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Condition-specific nutrition packages, personalised to your body and routine. Pick the plan
-            that fits your goal — and get <span className="font-semibold text-foreground">20% off</span>{' '}
-            with code <span className="font-semibold text-foreground">Diet20</span> at checkout.
+            that fits your goal.
           </p>
         </div>
 
@@ -244,10 +242,6 @@ export function DietPlans({ destination }: { destination: string }) {
                           aria-hidden="true"
                           className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#24130b]/60 to-transparent"
                         />
-
-                        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[0.56rem] font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_18px_-10px_rgba(0,0,0,0.7)]">
-                          <TicketPercent size={10} aria-hidden="true" /> 20% off · Diet20
-                        </span>
 
                         <div className="absolute bottom-3 left-3 flex size-[1.75rem] -rotate-3 items-center justify-center rounded-[0.5rem] border border-white/60 bg-[#fdf6ea] shadow-[0_8px_16px_-10px_rgba(44,24,16,0.55)] transition duration-300 group-hover/plan:-rotate-1 group-hover/plan:scale-[1.06]">
                           <Icon size={13} strokeWidth={2} className="text-primary" aria-hidden="true" />
