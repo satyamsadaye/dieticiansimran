@@ -87,13 +87,17 @@ export default function Page() {
         <ProfileSection destination={paymentDestination} />
       </div>
 
-      <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-8 pt-12 text-center sm:px-8 sm:pb-10 sm:pt-16">
-        <div className="w-full">
-          <InstagramReelsCarousel />
-        </div>
-        <p className="mt-8 max-w-md text-sm leading-relaxed text-muted-foreground">No extremes, no pressure. Just thoughtful guidance, small steps, and a plan that fits your real life.</p>
-        <a href="https://www.instagram.com/dietician_simran_kumawat/" target="_blank" rel="noreferrer" className="mt-5 text-sm font-semibold text-primary underline-offset-4 hover:underline">Questions? Say hello on Instagram</a>
-      </section>
+      <div className="section-reels-bg w-full border-y border-border/60">
+        <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
+          <div className="w-full">
+            <InstagramReelsCarousel />
+          </div>
+          <p className="mt-8 max-w-md text-sm leading-relaxed text-foreground/70 sm:text-base">No extremes, no pressure. Just thoughtful guidance, small steps, and a plan that fits your real life.</p>
+          <a href="https://www.instagram.com/dietician_simran_kumawat/" target="_blank" rel="noreferrer" className="payment-cta mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-[oklch(0.52_0.1_150)] px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[0_16px_34px_-18px_rgba(39,66,48,0.8)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <AtSign size={16} aria-hidden="true" /> Questions? Say hello on Instagram <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </section>
+      </div>
       <footer className="border-t border-border/70 px-5 py-5 text-center text-xs text-muted-foreground">Made with care by Simran Kumawat <span aria-hidden="true">·</span> Your wellbeing, your pace</footer>
 
       {/* Mobile sticky booking bar */}

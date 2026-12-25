@@ -153,19 +153,19 @@ export function InstagramReelsCarousel() {
   }, [])
 
   return (
-    <section className="relative mx-auto w-full max-w-3xl" aria-labelledby="instagram-carousel-title">
-      <div className="mb-6 flex items-end justify-between gap-4 text-left">
+    <section className="relative mx-auto w-full max-w-4xl" aria-labelledby="instagram-carousel-title">
+      <div className="mb-7 flex items-end justify-between gap-4 text-left">
         <div>
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            <span className="flex size-6 items-center justify-center rounded-full bg-secondary text-primary">
-              <InstagramIcon size={13} aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/80 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary shadow-[0_8px_20px_-16px_rgba(39,66,48,0.6)] backdrop-blur">
+            <span className="flex size-5 items-center justify-center rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
+              <InstagramIcon size={11} aria-hidden="true" />
             </span>
             A little more from me
           </p>
-          <h2 id="instagram-carousel-title" className="mt-2 font-sans text-2xl font-semibold sm:text-3xl">
-            From my <span className="font-serif italic text-primary">Instagram</span>
+          <h2 id="instagram-carousel-title" className="mt-2.5 font-sans text-3xl font-bold tracking-tight sm:text-4xl">
+            From my <span className="bg-gradient-to-r from-primary via-[oklch(0.48_0.1_145)] to-[oklch(0.66_0.13_125)] bg-clip-text font-serif italic text-transparent">Instagram</span>
           </h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">Small habits, everyday food, and a few things I get asked a lot.</p>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">Small habits, everyday food, and a few things I get asked a lot.</p>
         </div>
         <div className="flex shrink-0 gap-2">
           <Button type="button" variant="outline" size="icon-lg" aria-label="Scroll Instagram posts left" aria-controls="instagram-posts-track" onClick={() => scrollTrack(-1)}>
@@ -179,7 +179,7 @@ export function InstagramReelsCarousel() {
       <div
         id="instagram-posts-track"
         ref={trackRef}
-        className="instagram-carousel-track no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="instagram-carousel-track no-scrollbar flex gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         role="region"
         aria-label="Instagram posts carousel"
         aria-roledescription="carousel"
@@ -216,9 +216,9 @@ export function InstagramReelsCarousel() {
           return (
             <article
               key={`${post.slug}-${index < POST_COUNT ? 'a' : 'b'}`}
-              className="group/card w-60 shrink-0 overflow-hidden rounded-3xl border border-border bg-card shadow-[0_18px_40px_-28px_rgba(39,66,48,0.55)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-24px_rgba(39,66,48,0.55)]"
+              className="group/card w-52 shrink-0 overflow-hidden rounded-[1.5rem] bg-card shadow-[0_18px_40px_-28px_rgba(39,66,48,0.55)] ring-1 ring-border transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_54px_-22px_rgba(39,66,48,0.6)] hover:ring-2 hover:ring-primary/35"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
+              <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
                 <a
                   href={postUrl}
                   target="_blank"
@@ -234,21 +234,21 @@ export function InstagramReelsCarousel() {
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
                   <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                  <span className="pointer-events-none absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg backdrop-blur-sm transition duration-300 group-hover:scale-110" aria-hidden="true">
-                    <Play size={18} fill="currentColor" />
+                  <span className="pointer-events-none absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg backdrop-blur-sm transition duration-300 group-hover:scale-110" aria-hidden="true">
+                    <Play size={17} fill="currentColor" />
                   </span>
                 </a>
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-12 items-center gap-2 bg-gradient-to-b from-black/55 to-transparent px-3" aria-hidden="true">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/90 text-primary">
-                    <InstagramIcon size={12} />
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-10 items-center gap-1.5 bg-gradient-to-b from-black/55 to-transparent px-2.5" aria-hidden="true">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white/90 text-primary">
+                    <InstagramIcon size={11} />
                   </span>
-                  <span className="truncate text-xs font-semibold text-white drop-shadow">dietician_simran_kumawat</span>
+                  <span className="truncate text-[0.68rem] font-semibold text-white drop-shadow">dietician_simran_kumawat</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-3 p-3">
-                <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">{post.kind}</span>
-                <a href={postUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline-offset-4 hover:underline">
-                  View on Instagram <ExternalLink size={13} aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2 p-2.5">
+                <span className="rounded-full bg-secondary px-2.5 py-1 text-[0.68rem] font-semibold text-secondary-foreground">{post.kind}</span>
+                <a href={postUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[0.68rem] font-semibold text-primary underline-offset-4 hover:underline">
+                  View post <ExternalLink size={12} aria-hidden="true" />
                 </a>
               </div>
             </article>
