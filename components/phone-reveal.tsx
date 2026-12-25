@@ -14,7 +14,7 @@ export function PhoneReveal() {
     <span className="inline-flex items-center gap-1.5">
       <a
         href={`tel:${PHONE.replace(/\s/g, '')}`}
-        className="tabular-nums underline-offset-4 hover:underline"
+        className="footer-contact-link tabular-nums underline-offset-4 hover:underline"
         aria-label={shown ? `Call ${PHONE}` : 'Phone number hidden, press the eye button to reveal'}
       >
         {shown ? PHONE : MASKED}
@@ -24,9 +24,9 @@ export function PhoneReveal() {
         onClick={() => setShown((value) => !value)}
         aria-label={shown ? 'Hide phone number' : 'Show phone number'}
         aria-pressed={shown}
-        className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-primary transition hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[oklch(0.86_0.11_84)] transition hover:bg-white/10 hover:text-[oklch(0.95_0.09_86)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(0.86_0.11_84)]"
       >
-        {shown ? <EyeOff size={13} aria-hidden="true" /> : <Eye size={13} aria-hidden="true" />}
+        {shown ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
       </button>
     </span>
   )

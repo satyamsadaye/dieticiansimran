@@ -142,10 +142,12 @@
 }
 
 .section-footer-bg {
+  color: oklch(0.96 0.012 100);
   background:
-    radial-gradient(46rem 26rem at 50% 120%, oklch(0.9 0.055 145 / 0.75), transparent 66%),
-    radial-gradient(30rem 20rem at 88% 0%, oklch(0.95 0.05 96 / 0.6), transparent 62%),
-    linear-gradient(180deg, oklch(0.972 0.022 118) 0%, oklch(0.945 0.032 124) 100%);
+    radial-gradient(44rem 24rem at 18% -10%, oklch(0.52 0.09 145 / 0.35), transparent 62%),
+    radial-gradient(36rem 20rem at 86% 0%, oklch(0.78 0.12 84 / 0.2), transparent 60%),
+    radial-gradient(50rem 28rem at 50% 120%, oklch(0.72 0.11 86 / 0.16), transparent 68%),
+    linear-gradient(180deg, oklch(0.28 0.052 152) 0%, oklch(0.22 0.044 156) 55%, oklch(0.19 0.038 158) 100%);
 }
 
 .section-reels-bg {
@@ -636,12 +638,40 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  color: oklch(0.9 0.018 105);
   transition: color 180ms ease, transform 180ms ease;
 }
 
 .footer-link:hover {
-  color: oklch(0.42 0.085 147);
-  transform: translateX(2px);
+  color: oklch(0.92 0.11 86);
+  transform: translateX(3px);
+}
+
+.footer-contact-link {
+  color: oklch(0.93 0.015 100);
+  text-decoration-color: oklch(0.86 0.11 84 / 0.45);
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.footer-contact-link:hover {
+  color: oklch(0.95 0.09 86);
+  text-decoration-color: oklch(0.86 0.11 84 / 0.9);
+}
+
+.section-footer-bg .footer-icon {
+  color: oklch(0.86 0.11 84);
+}
+
+.section-footer-bg .footer-muted {
+  color: oklch(0.84 0.02 110);
+}
+
+.section-footer-bg .footer-label {
+  color: oklch(0.88 0.1 86);
+}
+
+.section-footer-bg .footer-divider {
+  border-color: oklch(1 0 0 / 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
