@@ -162,6 +162,9 @@ export default function Page() {
       <ProcessSection destination={paymentDestination} />
 
 
+      <FaqSection />
+
+
       <div className="section-reels-bg section-grain w-full">
         <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
           <div className="w-full">
@@ -173,9 +176,6 @@ export default function Page() {
           </a>
         </section>
       </div>
-
-
-      <FaqSection />
 
 
       <SiteFooter destination={paymentDestination} />
