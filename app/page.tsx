@@ -1,15 +1,56 @@
 import { Apple, ArrowUpRight, AtSign, Check, Flower2, Landmark, LockKeyhole, Medal } from 'lucide-react'
 import { InstagramReelsCarousel } from '@/components/reels-carousel'
 import { CouponCode } from '@/components/coupon-code'
+import { FaqSection, FAQS } from '@/components/faq-section'
 import { IntroVideoNote } from '@/components/intro-video-note'
 import { MobileBookBar } from '@/components/mobile-book-bar'
+import { ProcessSection } from '@/components/process-section'
 import { ProfileSection } from '@/components/profile-section'
+import { SiteFooter } from '@/components/site-footer'
 
 const paymentDestination = 'https://pages.razorpay.com/dtsimrankumawat'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dieticiansimran.vercel.app'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Simran M. Kumawat',
+      jobTitle: 'Clinical Dietician',
+      description:
+        'Clinical Dietician at Zydus Hospitals, Ahmedabad. Personalised nutrition guidance for weight management, diabetes, PCOS and gut health.',
+      email: 'mailto:thenutristudio@gmail.com',
+      url: siteUrl,
+      sameAs: ['https://www.instagram.com/dietician_simran_kumawat/'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Ahmedabad',
+        addressRegion: 'Gujarat',
+        addressCountry: 'IN',
+      },
+      worksFor: { '@type': 'Organization', name: 'Zydus Hospitals' },
+      knowsLanguage: ['Hindi', 'English', 'Gujarati'],
+      award: 'Gold Medallist in Food Science',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
+}
 
 export default function Page() {
   return (
     <main className="min-h-screen overflow-hidden bg-background pb-24 text-foreground sm:pb-0">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <div className="hero-wash relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 size-72 rounded-full bg-[oklch(0.88_0.1_130)] opacity-50 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 size-80 rounded-full bg-[oklch(0.9_0.12_95)] opacity-50 blur-3xl" />
@@ -87,6 +128,8 @@ export default function Page() {
         <ProfileSection destination={paymentDestination} />
       </div>
 
+      <ProcessSection destination={paymentDestination} />
+
       <div className="section-reels-bg w-full border-y border-border/60">
         <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
           <div className="w-full">
@@ -98,7 +141,10 @@ export default function Page() {
           </a>
         </section>
       </div>
-      <footer className="border-t border-border/70 px-5 py-5 text-center text-xs text-muted-foreground">Made with care by Simran Kumawat <span aria-hidden="true">·</span> Your wellbeing, your pace</footer>
+
+      <FaqSection />
+
+      <SiteFooter destination={paymentDestination} />
 
       {/* Mobile sticky booking bar */}
       <MobileBookBar destination={paymentDestination} sentinelId="hero-end" />

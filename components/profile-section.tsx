@@ -1,5 +1,6 @@
 import { BadgeCheck, Mail, MapPin, Phone, Stethoscope } from 'lucide-react'
 import { BookingCalendar } from '@/components/booking-calendar'
+import { CredentialStrip } from '@/components/credential-strip'
 import { PhoneReveal } from '@/components/phone-reveal'
 import { VisitReasonsChart } from '@/components/visit-reasons-chart'
 
@@ -11,13 +12,14 @@ type ProfileSectionProps = {
 
 export function ProfileSection({ destination }: ProfileSectionProps) {
   return (
-    <section className="relative w-full overflow-hidden border-b border-border/60 bg-card py-12 sm:py-16" aria-labelledby="about-simran-title">
+    <section id="about" className="relative w-full overflow-hidden border-b border-border/60 bg-card py-12 sm:py-16" aria-labelledby="about-simran-title">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex items-center">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-primary/35" />
         <span className="mx-3 size-1.5 rounded-full bg-sun shadow-[0_0_0_3px_rgba(245,200,76,0.2)]" />
         <span className="h-px flex-1 bg-gradient-to-l from-transparent to-primary/35" />
       </div>
       <div className="relative mx-auto w-full max-w-[92rem] px-5 sm:px-8">
+      <CredentialStrip />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,22rem)] lg:gap-12">
         {/* Portrait + contact */}
         <div className="flex flex-col gap-5">
@@ -85,7 +87,7 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
                 <span className="font-semibold text-foreground">Clinical Dietician at Zydus Hospitals, Ahmedabad.</span>{' '}
                 I believe healthy eating should feel <span className="font-semibold text-primary">easy, not overwhelming</span>.
                 No fad diets—just a simple, personalized plan that fits your routine and tastes.
-                Together, we&apos;ll build habits that actually stick and help you feel your best every day.
+                Together, I&apos;ll help you build habits that actually stick and help you feel your best every day.
               </p>
             </div>
           </div>

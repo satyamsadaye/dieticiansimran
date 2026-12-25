@@ -6,9 +6,46 @@ import './globals.css'
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans' })
 const caveat = Caveat({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-caveat' })
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dieticiansimran.vercel.app'
+
 export const metadata: Metadata = {
-  title: 'A Fresh Start | Simran Kumawat, Gold Medalist Clinical Dietitian',
-  description: 'Thank you for choosing a healthier lifestyle. Take the next step with personal nutrition guidance from Simran Kumawat, Gold Medalist Clinical Dietitian.',
+  metadataBase: new URL(siteUrl),
+  title: 'Simran Kumawat | Clinical Dietician & Nutritionist in Ahmedabad',
+  description: 'Clinical Dietician at Zydus Hospitals, Ahmedabad. Personalised nutrition guidance for weight management, diabetes, PCOS and gut health. Book your consultation online.',
+  keywords: [
+    'clinical dietitian Ahmedabad',
+    'nutritionist Ahmedabad',
+    'dietician Zydus Hospitals',
+    'PCOS diet plan',
+    'diabetes nutrition',
+    'weight management',
+    'Simran Kumawat',
+  ],
+  authors: [{ name: 'Simran Kumawat', url: 'https://www.instagram.com/dietician_simran_kumawat/' }],
+  creator: 'Simran Kumawat',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'profile',
+    url: '/',
+    siteName: 'Simran Kumawat',
+    title: 'Simran Kumawat | Clinical Dietician & Nutritionist in Ahmedabad',
+    description: 'Clinical Dietician at Zydus Hospitals, Ahmedabad. Personalised nutrition guidance for weight management, diabetes, PCOS and gut health.',
+    locale: 'en_IN',
+    images: [
+      {
+        url: '/images/simran-about.jpeg',
+        width: 540,
+        height: 895,
+        alt: 'Simran Kumawat, Clinical Dietician',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Simran Kumawat | Clinical Dietician & Nutritionist in Ahmedabad',
+    description: 'Clinical Dietician at Zydus Hospitals, Ahmedabad. Personalised nutrition guidance for weight management, diabetes, PCOS and gut health.',
+    images: ['/images/simran-about.jpeg'],
+  },
   generator: 'v0.app',
   icons: {
     icon: [
