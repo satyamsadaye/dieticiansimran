@@ -10,7 +10,10 @@ const paymentDestination = 'https://pages.razorpay.com/dtsimrankumawat'
 export default function Page() {
   return (
     <main className="min-h-screen overflow-hidden bg-background pb-24 text-foreground sm:pb-0">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-2 sm:px-8 sm:py-3">
+      <div className="hero-wash relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 size-72 rounded-full bg-[oklch(0.88_0.1_130)] opacity-50 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 size-80 rounded-full bg-[oklch(0.9_0.12_95)] opacity-50 blur-3xl" />
+      <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-2 sm:px-8 sm:py-3">
         <a href="https://www.instagram.com/dietician_simran_kumawat/" className="flex items-center gap-3" aria-label="Simran Kumawat on Instagram">
           <span className="flex flex-col gap-0.5">
             <span className="font-serif text-3xl font-semibold leading-none text-foreground/80">Simran Kumawat</span>
@@ -22,7 +25,7 @@ export default function Page() {
         </a>
       </header>
 
-      <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-8 pt-5 text-center sm:px-8 sm:pb-10 sm:pt-2">
+      <section className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-10 pt-5 text-center sm:px-8 sm:pb-12 sm:pt-4">
         <p className="mb-1 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-secondary-foreground"><span className="size-2 rounded-full bg-primary" /> Your next chapter starts here</p>
         <h1 className="w-full max-w-3xl font-sans text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-6xl min-[900px]:max-w-none min-[900px]:whitespace-nowrap">Thank you for choosing <span className="you-emphasis italic text-primary">you.</span><Flower2 className="you-flower ml-1 inline-block size-5 align-middle text-primary sm:size-6" aria-hidden="true" /></h1>
         <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">Taking the first step toward a healthier lifestyle is something to be proud of. I&apos;m so glad to be part of your journey.</p>
@@ -33,7 +36,7 @@ export default function Page() {
           </div>
 
           <div className="glow-frame mt-5 w-full max-w-md rounded-3xl shadow-[0_24px_60px_-40px_rgba(39,66,48,0.45)] sm:max-w-[21.5rem] min-[900px]:mt-0 min-[900px]:max-w-[26rem] lg:max-w-[29rem]">
-          <div className="sheen-sweep rounded-[1.4rem] bg-card p-4 text-left sm:p-5">
+          <div className="sheen-sweep surface-card rounded-[1.4rem] p-4 text-left sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[0.65rem] font-semibold uppercase leading-4 tracking-[0.14em] text-muted-foreground">One small step</p>
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-primary"><Apple size={14} aria-hidden="true" /></span>
@@ -75,6 +78,7 @@ export default function Page() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* Sentinel: the sticky bar appears once this scrolls past the top of the viewport */}
       <div id="hero-end" aria-hidden="true" className="h-px w-full" />
