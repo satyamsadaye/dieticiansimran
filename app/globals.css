@@ -56,6 +56,14 @@
   background: oklch(0.955 0.032 122);
 }
 
+/* Soft warm wash for the diet-plans section, matching the reference palette */
+.diet-plans-bg {
+  background:
+    radial-gradient(34rem 22rem at 8% 0%, oklch(0.93 0.05 95 / 0.7), transparent 65%),
+    radial-gradient(30rem 22rem at 94% 8%, oklch(0.92 0.045 138 / 0.55), transparent 62%),
+    linear-gradient(180deg, oklch(0.985 0.014 105) 0%, oklch(0.955 0.025 112) 100%);
+}
+
 * { box-sizing: border-box; }
 html { background: var(--background); }
 @media (prefers-reduced-motion: no-preference) {
@@ -196,10 +204,40 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   transform: scale(0.99);
 }
 
+/* Nudging arrows that draw the eye to the quick-consultation CTA */
+.cta-arrow {
+  animation: cta-arrow 1.9s ease-in-out infinite;
+}
+
+@keyframes cta-arrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+.cta-arrow-down {
+  animation: cta-arrow-down 1.7s ease-in-out infinite;
+}
+
+@keyframes cta-arrow-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.hero-arrow {
+  transform-origin: 82% 18%;
+  animation: hero-arrow 2.6s ease-in-out infinite;
+}
+
+@keyframes hero-arrow {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-3px, 3px) rotate(-7deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .you-emphasis { animation: none; }
   .you-flower { animation: none; opacity: 1; transform: none; }
   .payment-cta { transition: none; }
   .glow-frame::before { animation: none; opacity: 0.55; }
   .sheen-sweep::after { animation: none; opacity: 0; }
+  .cta-arrow, .cta-arrow-down, .hero-arrow { animation: none; }
 }

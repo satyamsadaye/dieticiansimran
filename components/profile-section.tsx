@@ -1,10 +1,8 @@
-import { BadgeCheck, Mail, MapPin, Phone, Stethoscope } from 'lucide-react'
+import { BadgeCheck, Mail, MapPin, Phone, Stethoscope, Users } from 'lucide-react'
 import { BookingCalendar } from '@/components/booking-calendar'
 import { CredentialStrip } from '@/components/credential-strip'
 import { PhoneReveal } from '@/components/phone-reveal'
 import { VisitReasonsChart } from '@/components/visit-reasons-chart'
-
-const languages = ['Hindi', 'English', 'Gujarati']
 
 type ProfileSectionProps = {
   destination: string
@@ -60,12 +58,15 @@ export function ProfileSection({ destination }: ProfileSectionProps) {
               </span>
             </li>
           </ul>
-          <div className="flex flex-wrap gap-1.5">
-            {languages.map((language) => (
-              <span key={language} className="rounded-full border border-primary/20 bg-primary/[0.06] px-2.5 py-1 text-[0.68rem] font-semibold text-secondary-foreground">
-                {language}
-              </span>
-            ))}
+          <div className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/[0.08] via-primary/[0.04] to-transparent px-4 py-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_20px_-10px_rgba(39,66,48,0.8)]">
+              <Users size={18} aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-sans text-2xl font-bold leading-none tracking-tight text-foreground">200+</span>
+              <span className="mt-1 block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Patients treated</span>
+            </span>
+            <span className="ml-auto text-right font-serif text-base leading-none text-primary/80 -rotate-3" aria-hidden="true">with care</span>
           </div>
         </div>
 

@@ -1,10 +1,10 @@
-import { Award, GraduationCap, Languages, MapPin, Stethoscope } from 'lucide-react'
+import { Award, GraduationCap, MapPin, Stethoscope, Users } from 'lucide-react'
 
 const credentials = [
   { icon: Award, title: 'Gold Medallist', detail: 'Food Science' },
   { icon: GraduationCap, title: 'PG Diploma', detail: 'Clinical Dietetics' },
   { icon: Stethoscope, title: 'Clinical Dietician', detail: 'Zydus Hospitals' },
-  { icon: Languages, title: '3 Languages', detail: 'Hindi · English · Gujarati' },
+  { icon: Users, title: '200+ Patients Treated', detail: 'Personalised nutrition care' },
   { icon: MapPin, title: 'Ahmedabad', detail: 'Gujarat, India' },
 ]
 

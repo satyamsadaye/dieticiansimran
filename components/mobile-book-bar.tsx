@@ -46,11 +46,11 @@ export function MobileBookBar({ destination, sentinelId }: MobileBookBarProps) {
     >
       <a
         href={destination}
-        aria-label="Book consultation via Razorpay"
+        aria-label="Book quick consultation for 199 rupees via Razorpay"
         tabIndex={visible ? 0 : -1}
         className="payment-cta flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-base font-semibold leading-none text-primary-foreground shadow-[0_-8px_24px_-12px_rgba(39,66,48,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
-        Book Consultation <ArrowUpRight size={20} />
+        Book Quick Consultation <ArrowUpRight size={20} />
       </a>
     </div>
   )

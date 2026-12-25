@@ -24,6 +24,7 @@ export function SiteFooter({ destination }: { destination: string }) {
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary">Explore</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-muted-foreground">
               <li><a href="#about" className="transition hover:text-primary">About Simran</a></li>
+              <li><a href="#diet-plans" className="transition hover:text-primary">Diet plans</a></li>
               <li><a href="#how-it-works" className="transition hover:text-primary">How it works</a></li>
               <li><a href="#faq" className="transition hover:text-primary">FAQs</a></li>
               <li>

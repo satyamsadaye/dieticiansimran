@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Payment received | Simran Kumawat',
-  description: 'Thank you for taking a step toward a healthier lifestyle with Simran Kumawat.',
+  title: 'Thank you | Simran Kumawat',
+  description: 'Thank you for taking the first step toward a healthier lifestyle with Simran Kumawat.',
 }
 
 export default function ThankYouPage() {
@@ -31,12 +31,12 @@ export default function ThankYouPage() {
           <div className="mb-6 flex size-16 items-center justify-center rounded-full border border-border bg-secondary text-primary shadow-[0_12px_32px_-20px_var(--primary)]" aria-hidden="true">
             <Check size={30} strokeWidth={2.25} />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary-foreground">Payment complete</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary-foreground">Thank you for reaching out</p>
           <h1 id="thank-you-title" className="mt-3 font-sans text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Payment received.
+            You&apos;re one step closer.
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Thank you for choosing to invest in your wellbeing. You&apos;ve taken a meaningful first step toward a healthier lifestyle.
+            Thank you for choosing to invest in your wellbeing. I&apos;ll connect with you on the details you shared to confirm your consultation slot and the next steps.
           </p>
 
           <div className="mt-8 w-full max-w-md rounded-3xl border border-border bg-card p-5 sm:p-6">
