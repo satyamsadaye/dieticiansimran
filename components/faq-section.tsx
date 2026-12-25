@@ -78,15 +78,15 @@ export function FaqSection() {
               {column.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group rounded-xl border border-border/80 bg-background/60 px-4 py-2.5 transition open:bg-background open:shadow-[0_12px_28px_-24px_rgba(39,66,48,0.5)]"
+                  className="faq-item group"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-left text-[0.84rem] font-semibold leading-snug text-foreground [&::-webkit-details-marker]:hidden">
+                  <summary>
                     {faq.question}
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition duration-200 group-open:rotate-45 group-open:bg-primary group-open:text-primary-foreground">
+                    <span className="faq-plus">
                       <Plus size={13} aria-hidden="true" />
                     </span>
                   </summary>
-                  <p className="mt-2 pr-1 text-[0.8rem] leading-relaxed text-muted-foreground">{faq.answer}</p>
+                  <p className="faq-answer">{faq.answer}</p>
                 </details>
               ))}
             </div>

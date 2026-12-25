@@ -47,13 +47,11 @@ export function ProcessSection({ destination }: { destination: string }) {
         </div>
 
         <div className="mt-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-10">
-          <ol className="flex flex-col gap-4">
+          <ol className="process-steps flex flex-col gap-4">
             {steps.map(({ number, icon: Icon, title, description }) => (
-              <li
-                key={number}
-                className="flex gap-4 rounded-3xl border border-border/80 bg-card p-5 shadow-[0_20px_46px_-36px_rgba(39,66,48,0.55)]"
-              >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary">
+              <li key={number} className="process-step">
+                <span className="process-step-num" aria-hidden="true">{number}</span>
+                <span className="process-step-icon">
                   <Icon size={19} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
@@ -65,7 +63,7 @@ export function ProcessSection({ destination }: { destination: string }) {
             ))}
           </ol>
 
-          <aside className="surface-card flex flex-col rounded-3xl border border-border/80 p-6 shadow-[0_24px_60px_-40px_rgba(39,66,48,0.55)]">
+          <aside className="process-aside surface-card flex flex-col rounded-3xl p-6">
             <h3 className="font-sans text-xl font-bold tracking-tight">What&apos;s included</h3>
             <p className="mt-1 text-sm text-muted-foreground">Everything you need to start with clarity.</p>
             <ul className="mt-5 flex flex-col gap-3">

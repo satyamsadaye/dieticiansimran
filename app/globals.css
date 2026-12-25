@@ -465,6 +465,188 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   .coupon-code.wiggle { animation: none; }
 }
 
+/* ---- Process steps ---------------------------------------------------
+   Numbered cards joined by a vertical rail, so the three steps read as one
+   path rather than three separate boxes. */
+.process-steps {
+  position: relative;
+  padding-left: 0.25rem;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  left: 1.55rem;
+  top: 2.2rem;
+  bottom: 2.2rem;
+  width: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, oklch(0.86 0.11 84 / 0.9), oklch(0.42 0.085 147 / 0.45), transparent);
+}
+
+.process-step {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  border-radius: 1.5rem;
+  border: 1px solid oklch(0.42 0.085 147 / 0.16);
+  background:
+    linear-gradient(150deg, oklch(1 0 0 / 0.96) 0%, oklch(0.985 0.014 104) 60%, oklch(0.975 0.02 110) 100%);
+  padding: 1.25rem;
+  box-shadow:
+    0 20px 46px -36px rgba(39, 66, 48, 0.55),
+    inset 0 1px 0 oklch(1 0 0 / 0.9);
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.process-step:hover {
+  border-color: oklch(0.42 0.085 147 / 0.4);
+  transform: translateY(-2px);
+  box-shadow:
+    0 28px 56px -34px rgba(39, 66, 48, 0.5),
+    inset 0 1px 0 oklch(1 0 0 / 0.9);
+}
+
+.process-step-num {
+  position: absolute;
+  right: 1.1rem;
+  top: 0.7rem;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: oklch(0.42 0.085 147 / 0.1);
+  pointer-events: none;
+}
+
+.process-step-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: linear-gradient(140deg, oklch(0.42 0.085 147) 0%, oklch(0.52 0.1 150) 100%);
+  color: oklch(0.99 0.005 110);
+  box-shadow: 0 12px 24px -14px rgba(39, 66, 48, 0.9);
+}
+
+.process-aside {
+  position: relative;
+  border: 1px solid oklch(0.86 0.11 84 / 0.55);
+  box-shadow:
+    0 24px 60px -40px rgba(39, 66, 48, 0.55),
+    inset 0 1px 0 oklch(1 0 0 / 0.9);
+}
+
+/* ---- FAQ -------------------------------------------------------------
+   Cards lift and warm on hover; the open one gets a gold edge. */
+.faq-item {
+  border-radius: 0.95rem;
+  border: 1px solid oklch(0.42 0.085 147 / 0.14);
+  background: oklch(1 0 0 / 0.72);
+  padding: 0.65rem 1rem;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.faq-item:hover {
+  border-color: oklch(0.42 0.085 147 / 0.35);
+  background: oklch(1 0 0 / 0.95);
+}
+
+.faq-item[open] {
+  border-color: oklch(0.86 0.11 84 / 0.85);
+  background: oklch(1 0 0);
+  box-shadow: 0 16px 34px -26px rgba(39, 66, 48, 0.6);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: oklch(0.24 0.035 150);
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-plus {
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: oklch(0.42 0.085 147 / 0.1);
+  color: oklch(0.42 0.085 147);
+  transition: transform 200ms ease, background 200ms ease, color 200ms ease;
+}
+
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  background: oklch(0.42 0.085 147);
+  color: oklch(0.99 0.005 110);
+}
+
+.faq-answer {
+  margin-top: 0.5rem;
+  padding-right: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: oklch(0.49 0.025 145);
+}
+
+/* ---- Footer ---------------------------------------------------------- */
+.footer-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, oklch(1 0 0 / 0.28) 50%, transparent 65%);
+  background-size: 240% 100%;
+  background-position: 140% 0;
+  animation: footer-sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes footer-sheen {
+  0% { background-position: 140% 0; }
+  55%, 100% { background-position: -60% 0; }
+}
+
+.footer-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.footer-link:hover {
+  color: oklch(0.42 0.085 147);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step, .faq-item, .faq-plus, .footer-link { transition: none; }
+  .footer-cta::after { animation: none; opacity: 0; }
+}
+
 /* Reel showcase: upright row of phone-framed reels, centered card full size, neighbours stepped back and tilted outward */
 .reels-track {
   --reel-w: clamp(8.25rem, 14.5vw, 12rem);

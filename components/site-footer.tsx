@@ -14,7 +14,7 @@ export function SiteFooter({ destination }: { destination: string }) {
             </p>
             <a
               href={destination}
-              className="payment-cta mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="footer-cta payment-cta mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Book Consultation <ArrowUpRight size={15} aria-hidden="true" />
             </a>
@@ -23,16 +23,16 @@ export function SiteFooter({ destination }: { destination: string }) {
           <nav aria-label="Explore">
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary">Explore</p>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-muted-foreground">
-              <li><a href="#about" className="transition hover:text-primary">About Simran</a></li>
-              <li><a href="#diet-plans" className="transition hover:text-primary">Diet plans</a></li>
-              <li><a href="#how-it-works" className="transition hover:text-primary">How it works</a></li>
-              <li><a href="#faq" className="transition hover:text-primary">FAQs</a></li>
+              <li><a href="#about" className="footer-link">About Simran</a></li>
+              <li><a href="#diet-plans" className="footer-link">Diet plans</a></li>
+              <li><a href="#how-it-works" className="footer-link">How it works</a></li>
+              <li><a href="#faq" className="footer-link">FAQs</a></li>
               <li>
                 <a
                   href="https://www.instagram.com/dietician_simran_kumawat/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 transition hover:text-primary"
+                  className="footer-link"
                 >
                   Instagram <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
