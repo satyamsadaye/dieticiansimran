@@ -72,7 +72,7 @@ export default function Page() {
         <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">Taking the first step toward a healthier lifestyle is something to be proud of. I&apos;m so glad to be part of your journey.</p>
 
         <div className="mt-3 flex w-full flex-col items-center justify-center gap-4 min-[900px]:mt-4 min-[900px]:flex-row min-[900px]:items-stretch min-[900px]:gap-6">
-          <div className="w-[calc(100vw-2.25rem)] max-w-none overflow-hidden rounded-[1.75rem] border border-border bg-card p-0 shadow-[0_28px_72px_-36px_rgba(39,66,48,0.5)] sm:w-full sm:max-w-[16rem] sm:p-2 min-[900px]:max-w-[21rem] lg:max-w-[23rem]">
+          <div className="hero-video-card w-[calc(100vw-2.25rem)] max-w-none overflow-hidden rounded-[1.75rem] border border-border bg-card p-0 shadow-[0_28px_72px_-36px_rgba(39,66,48,0.5)] sm:w-full sm:max-w-[16rem] sm:p-2 min-[900px]:max-w-[21rem] lg:max-w-[23rem]">
             <IntroVideoNote />
           </div>
 
