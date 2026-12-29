@@ -120,6 +120,26 @@ export function InstagramReelsCarousel() {
   const touchingRef = useRef(false)
   const resumeAtRef = useRef(0)
 
+  // Centre the middle card before the first paint, without an inline <script>.
+  // React 19 does not run a script rendered inside a client component and warns
+  // about it; a layout effect runs after commit but before the browser paints.
+  useIsomorphicLayoutEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const card = track.children[INITIAL_INDEX] as HTMLElement | undefined
+    if (!card) return
+    const trackRect = track.getBoundingClientRect()
+    const cardRect = card.getBoundingClientRect()
+    if (!trackRect.width || !cardRect.width) return
+    track.style.scrollSnapType = 'none'
+    track.scrollLeft = Math.max(
+      0,
+      track.scrollLeft + cardRect.left + cardRect.width / 2 - (trackRect.left + track.clientWidth / 2),
+    )
+    void track.offsetWidth
+    track.style.scrollSnapType = ''
+  }, [])
+
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current
     if (!track) return
@@ -417,25 +437,6 @@ export function InstagramReelsCarousel() {
           )
         })}
       </div>
-      {/* Runs during parse, before first paint: centres the middle card so the strip
-          never flashes at the start while React is still hydrating. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `(function(){try{
-var t=document.getElementById('instagram-reels-track');
-if(!t)return;
-var c=t.children[${INITIAL_INDEX}];
-if(!c)return;
-var tr=t.getBoundingClientRect(),cr=c.getBoundingClientRect();
-if(!tr.width||!cr.width)return;
-var target=Math.max(0,t.scrollLeft+cr.left+cr.width/2-(tr.left+t.clientWidth/2));
-t.style.scrollSnapType='none';
-t.scrollLeft=target;
-void t.offsetWidth;
-t.style.scrollSnapType='';
-}catch(e){}})();`,
-        }}
-      />
     </section>
   )
 }

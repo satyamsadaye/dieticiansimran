@@ -1,131 +1,14 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Baby,
-  Droplets,
-  Flower2,
-  Heart,
-  HeartPulse,
-  Leaf,
-  Scale,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  type LucideIcon,
-} from 'lucide-react'
+import Link from 'next/link'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, Star } from 'lucide-react'
 import { CouponCode } from '@/components/coupon-code'
-
-type DietPlan = {
-  name: string
-  category: string
-  label: string
-  description: string
-  icon: LucideIcon
-  poster: { from: string; to: string; accent: string }
-  image: string
-  imageAlt: string
-  ribbon?: string
-}
-
-const DIET_PLANS: DietPlan[] = [
-  {
-    name: 'The Weight-Off Plan',
-    category: 'Weight Loss',
-    label: 'Weight Loss',
-    ribbon: 'Most taken',
-    description:
-      'Lose weight the sustainable way. A personalised plan that fits your routine — no starving, no crash diets.',
-    icon: Scale,
-    poster: { from: '#c98c7e', to: '#a8695b', accent: '#f0c9b8' },
-    image: '/images/diet-plans/weight-loss.jpg',
-    imageAlt: 'A colourful bowl of grains, roasted vegetables and fresh salad for sustainable weight loss',
-  },
-  {
-    name: 'The Sugar-Balance Plan',
-    category: 'Diabetes Care',
-    label: 'Diabetes Care',
-    description:
-      'Take charge of your blood sugar with balanced meals, smart swaps and eating habits that fit real life.',
-    icon: Droplets,
-    poster: { from: '#7fa487', to: '#5c8068', accent: '#cfe0cf' },
-    image: '/images/diet-plans/diabetes-care.jpg',
-    imageAlt: 'A traditional Indian thali with chapati, dal, curd and seasonal vegetables portioned for balanced blood sugar',
-  },
-  {
-    name: 'The PCOS Harmony Plan',
-    category: 'PCOS & Hormonal Health',
-    label: 'PCOS Care',
-    description:
-      'Support your hormones, energy and cycles with food-first nutrition made for everyday Indian kitchens.',
-    icon: Flower2,
-    poster: { from: '#bb8fa9', to: '#966b87', accent: '#ecd5e3' },
-    image: '/images/diet-plans/pcos-care.jpg',
-    imageAlt: 'A chickpea and roasted pumpkin salad with seeds and leafy greens for PCOS and hormonal health',
-  },
-  {
-    name: 'The PressurePro Plan',
-    category: 'Hypertension',
-    label: 'Hypertension',
-    description:
-      'Say goodbye to high blood pressure with a heart-friendly diet, less salt and steady lifestyle changes.',
-    icon: HeartPulse,
-    poster: { from: '#c98374', to: '#a45e52', accent: '#f2cfc2' },
-    image: '/images/diet-plans/hypertension.jpg',
-    imageAlt: 'A vibrant beetroot salad with leafy greens and lemon for a heart-healthy, low-salt diet',
-  },
-  {
-    name: 'The Liver-It-Up Plan',
-    category: 'Liver Care',
-    label: 'Liver Care',
-    description:
-      'Care for your liver with a balanced diet, hydration and daily habits that help you feel lighter and brighter.',
-    icon: ShieldCheck,
-    poster: { from: '#a3ad72', to: '#7d8a52', accent: '#dfe3bb' },
-    image: '/images/diet-plans/liver-care.jpg',
-    imageAlt: 'Fresh organic beetroots and carrots at a market, liver-friendly foods rich in antioxidants',
-  },
-  {
-    name: 'The Beauty Glow Plan',
-    category: 'Skin & Hair Health',
-    label: 'Skin & Hair Health',
-    description:
-      'Healthy skin and hair begin on your plate. Nourishing meals that help you glow from the inside out.',
-    icon: Sparkles,
-    poster: { from: '#d5a874', to: '#b38551', accent: '#f3dcb9' },
-    image: '/images/diet-plans/skin-hair.jpg',
-    imageAlt: 'Oranges and ripe avocado, vitamin C and healthy fats for glowing skin and strong hair',
-  },
-  {
-    name: 'The Maternity Nutrition Plan',
-    category: 'Maternity Care',
-    label: 'Maternity Care',
-    description:
-      'For a healthy motherhood journey. Eat well through every stage of pregnancy — for you and your baby.',
-    icon: Baby,
-    poster: { from: '#cd948c', to: '#aa7069', accent: '#f0d4cd' },
-    image: '/images/diet-plans/maternity-care.jpg',
-    imageAlt: 'An expectant mother preparing a fresh salad in a bright kitchen for maternity nutrition',
-  },
-  {
-    name: 'The Gut-Reset Plan',
-    category: 'Gut & Digestive Health',
-    label: 'Gut Health',
-    description:
-      'Calm bloating, support digestion and feel lighter with gut-friendly meals made for Indian kitchens.',
-    icon: Leaf,
-    poster: { from: '#7fa9a0', to: '#5c8a81', accent: '#cfe5df' },
-    image: '/images/diet-plans/gut-health.jpg',
-    imageAlt: 'A bowl of yogurt with blueberries, chia seeds and walnuts for gut-friendly probiotics and fibre',
-  },
-]
+import { DIET_PLANS } from '@/lib/diet-plans'
 
 const CARD_GAP = 16
 
-export function DietPlans({ destination }: { destination: string }) {
+export function DietPlans() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(true)
@@ -284,9 +167,9 @@ export function DietPlans({ destination }: { destination: string }) {
                       </h3>
                       <p className="mt-1 text-[0.72rem] font-medium text-muted-foreground">{plan.category}</p>
                       <div className="mt-auto pt-4">
-                        <a
-                          href={destination}
-                          aria-label={`Get ${plan.name} — apply Diet20 at checkout for 20% off`}
+                        <Link
+                          href={`/plans/${plan.slug}`}
+                          aria-label={`Get ${plan.name} — see details and start intake`}
                           className="group/planlink inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-white px-4 py-2 text-[0.74rem] font-semibold leading-none text-primary transition hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                         >
                           Get this plan
@@ -295,7 +178,7 @@ export function DietPlans({ destination }: { destination: string }) {
                             aria-hidden="true"
                             className="transition-transform duration-200 group-hover/planlink:-translate-y-0.5 group-hover/planlink:translate-x-0.5"
                           />
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </article>

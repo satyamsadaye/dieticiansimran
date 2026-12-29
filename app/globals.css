@@ -913,3 +913,326 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   .cta-arrow, .cta-arrow-down, .hero-arrow { animation: none; }
   .reel-frame, .reel-screen, .reel-phone-ui { transition: none; }
 }
+
+/* ────────────────────────────────────────────────────────────────
+   Plan detail pages — per-plan themed intake + payment reveal.
+   Everything here is driven by --plan-* custom properties set on
+   the page root, so each of the 8 plans wears its own palette.
+   ──────────────────────────────────────────────────────────────── */
+
+.plan-page {
+  --plan-from: #b98a76;
+  --plan-to: #8f6350;
+  --plan-accent: #f0d9cd;
+  --plan-ink: #7a4636;
+  background:
+    radial-gradient(60rem 34rem at 50% -8%, color-mix(in oklab, var(--plan-accent) 92%, white) 0%, transparent 62%),
+    linear-gradient(178deg, color-mix(in oklab, var(--plan-accent) 55%, white) 0%, white 38%, color-mix(in oklab, var(--plan-accent) 42%, white) 100%);
+}
+
+.plan-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Ccircle cx='1.2' cy='1.2' r='1.2' fill='%23000000' fill-opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 22px 22px;
+}
+
+/* Big soft wash behind the hero, tinted per plan */
+.plan-hero-wash {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(46rem 26rem at 78% 12%, color-mix(in oklab, var(--plan-from) 62%, transparent) 0%, transparent 62%),
+    radial-gradient(38rem 24rem at 8% 84%, color-mix(in oklab, var(--plan-to) 48%, transparent) 0%, transparent 60%);
+}
+
+/* Poster frame with a torn-paper wordmark */
+.plan-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: linear-gradient(145deg, var(--plan-from), var(--plan-to));
+  box-shadow:
+    0 46px 90px -46px color-mix(in oklab, var(--plan-to) 70%, black),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.plan-photo img {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.plan-photo:hover img {
+  transform: scale(1.045);
+}
+
+/* Sticker chip in the corner, like a hand-applied label */
+.plan-sticker {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: #fdf6ea;
+  color: color-mix(in oklab, var(--plan-ink) 88%, black);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.65);
+  transform: rotate(-2.5deg);
+}
+
+.plan-price-tag {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.7rem;
+  background: #fdf6ea;
+  color: color-mix(in oklab, var(--plan-ink) 90%, black);
+  box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.7);
+  transform: rotate(2deg);
+}
+.plan-price-tag strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.plan-price-tag span {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* The form card: gradient hairline border, paper-white interior */
+.plan-form-shell {
+  position: relative;
+  background: linear-gradient(140deg, color-mix(in oklab, var(--plan-from) 90%, white), color-mix(in oklab, var(--plan-to) 80%, black));
+  box-shadow:
+    0 50px 100px -60px color-mix(in oklab, var(--plan-to) 80%, black),
+    0 2px 0 rgba(255, 255, 255, 0.5) inset;
+}
+
+.plan-form-section + .plan-form-section {
+  border-top: 1px dashed color-mix(in oklab, var(--plan-ink) 22%, transparent);
+  padding-top: 1.75rem;
+}
+
+.plan-form-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--plan-ink);
+}
+.plan-form-legend-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--plan-ink) 12%, white);
+  color: var(--plan-ink);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+/* Tinted block that holds the height/weight pair */
+.plan-metrics {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--plan-accent) 72%, white) 0%, color-mix(in oklab, var(--plan-accent) 44%, white) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--plan-ink) 12%, transparent);
+}
+
+/* Selectable pill — replaced dropdowns for the clinical questions */
+.plan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in oklab, var(--plan-ink) 18%, transparent);
+  background: color-mix(in oklab, var(--plan-accent) 34%, white);
+  color: oklch(0.26 0.03 150);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+.plan-chip:hover {
+  border-color: color-mix(in oklab, var(--plan-ink) 55%, transparent);
+  transform: translateY(-1px);
+}
+.plan-chip:focus-visible {
+  outline: 2px solid var(--plan-ink);
+  outline-offset: 2px;
+}
+.plan-chip:active {
+  transform: scale(0.98);
+}
+.plan-chip-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in oklab, var(--plan-ink) 32%, transparent);
+  background: white;
+  color: white;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.plan-chip.is-active {
+  border-color: var(--plan-ink);
+  background: var(--plan-ink);
+  color: white;
+  box-shadow: 0 16px 30px -20px color-mix(in oklab, var(--plan-ink) 90%, black);
+}
+.plan-chip.is-active .plan-chip-dot {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--plan-ink);
+}
+
+/* BMI readout */
+.plan-bmi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: white;
+  color: var(--plan-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.5), inset 0 0 0 1px color-mix(in oklab, var(--plan-ink) 14%, transparent);
+  animation: bmi-pop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+.plan-bmi-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--plan-ink);
+}
+@keyframes bmi-pop {
+  0% { opacity: 0; transform: scale(0.9) translateY(3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Payment reveal rises in */
+.plan-reveal {
+  animation: plan-reveal 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes plan-reveal {
+  0% { opacity: 0; transform: translateY(22px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.plan-check-badge {
+  background: linear-gradient(150deg, var(--plan-from), var(--plan-to));
+  color: white;
+  box-shadow: 0 18px 34px -18px color-mix(in oklab, var(--plan-to) 85%, black);
+  animation: badge-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+@keyframes badge-pop {
+  0% { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Included list */
+.plan-include-card {
+  background: color-mix(in oklab, var(--plan-accent) 52%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--plan-ink) 10%, transparent);
+}
+.plan-include-item + .plan-include-item {
+  border-top: 1px dashed color-mix(in oklab, var(--plan-ink) 14%, transparent);
+}
+
+/* Nav back link on plan pages */
+.plan-backlink {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 28px -22px rgba(0, 0, 0, 0.7), inset 0 0 0 1px color-mix(in oklab, var(--plan-ink) 16%, transparent);
+  transition: transform 140ms ease, background 140ms ease;
+}
+.plan-backlink:hover {
+  background: white;
+  transform: translateX(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-reveal,
+  .plan-check-badge,
+  .plan-bmi-pill {
+    animation: none;
+  }
+  .plan-chip,
+  .plan-photo img {
+    transition: none;
+  }
+}
+
+/* ── Plan intake: uploads ───────────────────────────────────── */
+.plan-upload-zone {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--plan-accent) 40%, white) 0%, color-mix(in oklab, var(--plan-accent) 22%, white) 100%);
+  border-color: color-mix(in oklab, var(--plan-ink) 32%, transparent);
+}
+.plan-upload-zone:hover {
+  border-color: var(--plan-ink);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--plan-accent) 62%, white) 0%, color-mix(in oklab, var(--plan-accent) 38%, white) 100%);
+}
+.plan-upload-zone:focus-within {
+  border-color: var(--plan-ink);
+  outline: 2px solid var(--plan-ink);
+  outline-offset: 3px;
+}
+
+.plan-file-row {
+  background: color-mix(in oklab, var(--plan-accent) 34%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--plan-ink) 12%, transparent);
+}
+.plan-file-remove {
+  color: var(--plan-ink);
+  background: color-mix(in oklab, var(--plan-ink) 10%, white);
+  transition: background 140ms ease, transform 140ms ease;
+}
+.plan-file-remove:hover {
+  background: color-mix(in oklab, var(--plan-ink) 22%, white);
+  transform: scale(1.06);
+}
+
+.plan-photo-preview {
+  box-shadow: 0 24px 44px -30px color-mix(in oklab, var(--plan-to) 80%, black);
+}
+
+.plan-upload-nudge {
+  background: color-mix(in oklab, var(--plan-accent) 26%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--plan-ink) 10%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-upload-zone,
+  .plan-file-remove {
+    transition: none;
+  }
+}

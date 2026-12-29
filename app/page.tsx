@@ -153,7 +153,7 @@ export default function Page() {
       <div id="hero-end" aria-hidden="true" className="h-px w-full" />
 
 
-      <DietPlans destination={paymentDestination} />
+      <DietPlans />
 
 
       <div className="w-full text-left">
