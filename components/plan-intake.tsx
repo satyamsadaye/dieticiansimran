@@ -25,6 +25,7 @@ import {
   type DietPlan,
   type IntakeQuestion,
 } from '@/lib/diet-plans'
+import { VoiceNote, type VoiceNoteMeta } from '@/components/voice-note'
 
 type HeightUnit = 'cm' | 'ftin'
 type WeightUnit = 'kg' | 'lbs'
@@ -302,6 +303,8 @@ export function PlanIntake({ slug }: { slug: string }) {
   const [reports, setReports] = useState<PickedFile[]>([])
   const [bodyPhoto, setBodyPhoto] = useState<PickedFile | null>(null)
   const [uploadError, setUploadError] = useState('')
+  // Voice notes recorded against the free-text question, keyed by question id.
+  const [voiceNotes, setVoiceNotes] = useState<Record<string, VoiceNoteMeta>>({})
 
   // The body-photo field is only meaningful where a weight-loss goal exists: the
   // Weight-Off plan, or any plan that asks for a goal weight.
@@ -739,6 +742,14 @@ export function PlanIntake({ slug }: { slug: string }) {
                   value={values[question.id] ?? ''}
                   invalid={missingSet.has(question.id)}
                   onChange={(v) => set(question.id, v)}
+                  onVoiceChange={(meta) =>
+                    setVoiceNotes((prev) => {
+                      const next = { ...prev }
+                      if (meta) next[question.id] = meta
+                      else delete next[question.id]
+                      return next
+                    })
+                  }
                 />
               ))}
             </div>
@@ -991,6 +1002,22 @@ export function PlanIntake({ slug }: { slug: string }) {
                 <dd className="mt-0.5 font-semibold">{bodyPhoto ? 'Attached' : 'Not added'}</dd>
               </div>
             ) : null}
+            {Object.keys(voiceNotes).length > 0 ? (
+              <div>
+                <dt className="text-[0.64rem] font-bold uppercase tracking-[0.14em] text-[var(--plan-ink)]/70">
+                  Voice note
+                </dt>
+                <dd className="mt-0.5 font-semibold">
+                  {Object.values(voiceNotes)
+                    .map((note) => {
+                      const s = note.durationSec
+                      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+                    })
+                    .join(', ')}{' '}
+                  recorded
+                </dd>
+              </div>
+            ) : null}
             {(values.waist ?? '').trim() ? (
               <div>
                 <dt className="text-[0.64rem] font-bold uppercase tracking-[0.14em] text-[var(--plan-ink)]/70">
@@ -1065,11 +1092,13 @@ function PlanQuestionField({
   value,
   invalid,
   onChange,
+  onVoiceChange,
 }: {
   question: IntakeQuestion
   value: string
   invalid: boolean
   onChange: (value: string) => void
+  onVoiceChange?: (meta: VoiceNoteMeta | null) => void
 }) {
   const id = `q-${question.id}`
   const wide = question.wide || (question.options?.length ?? 0) > 4
@@ -1089,13 +1118,12 @@ function PlanQuestionField({
           columns={wide}
         />
       ) : question.type === 'textarea' ? (
-        <textarea
+        <VoiceNote
           id={id}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
-          rows={3}
-          className={`${inputClass} resize-none`}
+          onChange={onChange}
           placeholder={question.placeholder}
+          onVoiceChange={onVoiceChange}
         />
       ) : question.suffix ? (
         <div className="relative">
