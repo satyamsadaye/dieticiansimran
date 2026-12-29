@@ -1,4 +1,5 @@
 import { ArrowUpRight, CalendarCheck, Check, ClipboardList, MessageCircle, Sparkles } from 'lucide-react'
+import { ConsultCta } from '@/components/consult-cta'
 
 const steps = [
   {
@@ -76,12 +77,12 @@ export function ProcessSection({ destination }: { destination: string }) {
                 </li>
               ))}
             </ul>
-            <a
+            <ConsultCta
               href={destination}
               className="payment-cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Book Consultation <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </ConsultCta>
             <p className="mt-2 text-center text-[0.68rem] text-muted-foreground">Secure checkout powered by Razorpay</p>
           </aside>
         </div>

@@ -26,6 +26,7 @@ import {
   type IntakeQuestion,
 } from '@/lib/diet-plans'
 import { VoiceNote, type VoiceNoteMeta } from '@/components/voice-note'
+import { markPlanPaid, recordPlanIntake, type ClientRecord } from '@/lib/crm'
 
 type HeightUnit = 'cm' | 'ftin'
 type WeightUnit = 'kg' | 'lbs'
@@ -305,6 +306,8 @@ export function PlanIntake({ slug }: { slug: string }) {
   const [uploadError, setUploadError] = useState('')
   // Voice notes recorded against the free-text question, keyed by question id.
   const [voiceNotes, setVoiceNotes] = useState<Record<string, VoiceNoteMeta>>({})
+  // The record created on submit, promoted to paid when the payment button is used.
+  const savedRecordRef = useRef<ClientRecord | null>(null)
 
   // The body-photo field is only meaningful where a weight-loss goal exists: the
   // Weight-Off plan, or any plan that asks for a goal weight.
@@ -385,6 +388,19 @@ export function PlanIntake({ slug }: { slug: string }) {
       first?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
+    // A filled form is a lead until the payment button is used.
+    savedRecordRef.current = recordPlanIntake({
+      slug: plan.slug,
+      planName: plan.name,
+      values,
+      files: [
+        ...reports.map((r) => r.name),
+        ...(bodyPhoto ? [bodyPhoto.name] : []),
+      ],
+      voiceNotes: Object.entries(voiceNotes).map(
+        ([id, meta]) => `${id}: ${meta.durationSec}s (${meta.sizeLabel})`,
+      ),
+    })
     setSubmitted(true)
     window.setTimeout(() => {
       document.getElementById('payment-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -393,6 +409,10 @@ export function PlanIntake({ slug }: { slug: string }) {
 
   const startPayment = () => {
     setPaying(true)
+    if (savedRecordRef.current) {
+      markPlanPaid(savedRecordRef.current)
+      savedRecordRef.current = null
+    }
     window.location.href = RAZORPAY_PAYMENT_URL
   }
 

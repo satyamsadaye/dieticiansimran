@@ -4,6 +4,7 @@ import { DietPlans } from '@/components/diet-plans'
 import { FaqSection, FAQS } from '@/components/faq-section'
 import { IntroVideoNote } from '@/components/intro-video-note'
 import { MobileBookBar } from '@/components/mobile-book-bar'
+import { ConsultCta } from '@/components/consult-cta'
 import { ProcessSection } from '@/components/process-section'
 import { ProfileSection } from '@/components/profile-section'
 import { SiteFooter } from '@/components/site-footer'
@@ -119,9 +120,9 @@ export default function Page() {
               <Medal size={10} strokeWidth={2.4} className="shrink-0" aria-hidden="true" />
               Gold Medalist <span aria-hidden="true" className="opacity-50">·</span> Clinical Dietitian
             </span>
-            <a href={paymentDestination} aria-label="Book quick consultation for 199 rupees via Razorpay" className="payment-cta group flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-4 text-base font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <ConsultCta href={paymentDestination} ariaLabel="Book quick consultation for 199 rupees via Razorpay" className="payment-cta group flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-4 text-base font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               Book Quick Consultation <ArrowRight size={20} className="cta-arrow shrink-0" aria-hidden="true" />
-            </a>
+            </ConsultCta>
             <a href="#diet-plans" className="group mt-0.5 inline-flex items-center justify-center gap-1.5 text-[0.75rem] font-semibold text-primary underline-offset-4 hover:underline">
               Want a full diet plan? <span className="underline decoration-primary/40 decoration-dotted underline-offset-4">See plans below</span>
               <ArrowDown size={14} className="cta-arrow-down shrink-0" aria-hidden="true" />

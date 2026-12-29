@@ -1322,3 +1322,28 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   .plan-voice-waves span { animation: none; }
   .plan-voice-mic, .plan-voice-btn, .plan-voice-stop { transition: none; }
 }
+
+/* ── Admin dashboard typography scope ─────────────────────────────────────────
+   The dot on the root layout sets Caveat as --font-serif for the public site's
+   handwritten accents. Every --font-* variable inherits, so without this reset
+   the dashboard's headings would fall back to that script face. Inside .admin-scope
+   the font stacks are the dashboard's own: Fraunces (display) and Inter (text). */
+.admin-scope {
+  font-family: var(--font-admin-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  letter-spacing: -0.005em;
+}
+.admin-scope .font-serif {
+  font-family: var(--font-admin-display), Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'SOFT' 40, 'WONK' 1;
+}
+.admin-scope .font-sans {
+  font-family: var(--font-admin-sans), ui-sans-serif, system-ui, sans-serif;
+}
+/* Numbers should line up in columns: tabular figures for the stat cards and amounts. */
+.admin-scope .tabular,
+.admin-scope .admin-amount {
+  font-variant-numeric: tabular-nums;
+}

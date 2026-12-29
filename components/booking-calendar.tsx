@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ConsultCta } from '@/components/consult-cta'
 
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
 const MORNING_SLOTS = ['9:00 AM', '10:00 AM', '11:00 AM']
@@ -159,13 +160,13 @@ export function BookingCalendar({ destination }: BookingCalendarProps) {
         </div>
       </div>
 
-      <a
+      <ConsultCta
         href={destination}
         aria-label="Book appointment and continue to secure checkout"
         className="payment-cta mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold leading-none text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         Book Now <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
+      </ConsultCta>
       <p className="mt-2 text-center text-[0.68rem] text-muted-foreground">
         {selectedDate && selectedTime
           ? `${selectedDate.toLocaleDateString('en-US', { day: 'numeric', month: 'short' })} · ${selectedTime} · secure checkout`

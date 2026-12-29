@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { PhoneReveal } from '@/components/phone-reveal'
+import { ConsultCta } from '@/components/consult-cta'
 
 export function SiteFooter({ destination }: { destination: string }) {
   return (
@@ -20,12 +21,12 @@ export function SiteFooter({ destination }: { destination: string }) {
             <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-[oklch(0.88_0.018_108)]">
               Clinical Dietician at Zydus Hospitals, Ahmedabad. Helping you build simple, sustainable habits that fit your real life.
             </p>
-            <a
+            <ConsultCta
               href={destination}
               className="footer-cta payment-cta mt-7 inline-flex items-center gap-2 rounded-full bg-[oklch(0.86_0.11_84)] px-6 py-3.5 text-sm font-semibold leading-none text-[oklch(0.24_0.04_150)] shadow-[0_14px_30px_-16px_rgba(0,0,0,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(0.86_0.11_84)]"
             >
               Book Consultation <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </ConsultCta>
           </div>
 
           <nav aria-label="Explore">
