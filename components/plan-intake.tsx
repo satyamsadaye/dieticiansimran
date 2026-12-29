@@ -26,7 +26,9 @@ import {
   type IntakeQuestion,
 } from '@/lib/diet-plans'
 
-type Unit = 'metric' | 'imperial'
+type HeightUnit = 'cm' | 'ftin'
+type WeightUnit = 'kg' | 'lbs'
+type WaistUnit = 'cm' | 'in'
 type FormValues = Record<string, string>
 
 type PickedFile = {
@@ -171,6 +173,46 @@ function ChoiceChips({
   )
 }
 
+/** Small two-way pill toggle for one measurement's unit. */
+function UnitToggle({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string
+  options: { value: string; label: string }[]
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="relative inline-flex rounded-full bg-white p-0.5 shadow-[0_6px_16px_-12px_rgba(0,0,0,0.5)] ring-1 ring-[var(--plan-ink)]/12"
+    >
+      {options.map((option) => {
+        const active = value === option.value
+        return (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => onChange(option.value)}
+            aria-pressed={active}
+            className={`rounded-full px-3 py-1 text-[0.7rem] font-bold transition ${
+              active
+                ? 'bg-[var(--plan-ink)] text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.7)]'
+                : 'opacity-55 hover:opacity-100'
+            }`}
+          >
+            {option.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 function SelectField({
   id,
   value,
@@ -212,12 +254,16 @@ function SelectField({
   )
 }
 
-function bmiFor(values: FormValues, unit: Unit): { value: string; label: string } | null {
+function bmiFor(
+  values: FormValues,
+  heightUnit: HeightUnit,
+  weightUnit: WeightUnit,
+): { value: string; label: string } | null {
   const weight = Number.parseFloat(values.weight ?? '')
   if (!weight) return null
 
   let metres = 0
-  if (unit === 'metric') {
+  if (heightUnit === 'cm') {
     const cm = Number.parseFloat(values.height ?? '')
     if (!cm) return null
     metres = cm / 100
@@ -225,11 +271,11 @@ function bmiFor(values: FormValues, unit: Unit): { value: string; label: string 
     const ft = Number.parseFloat(values.heightFt ?? '')
     const inch = Number.parseFloat(values.heightIn ?? '') || 0
     if (!ft) return null
-    metres = ((ft * 12 + inch) * 0.0254)
+    metres = (ft * 12 + inch) * 0.0254
   }
   if (metres <= 0) return null
 
-  const kg = unit === 'metric' ? weight : weight * 0.45359237
+  const kg = weightUnit === 'kg' ? weight : weight * 0.45359237
   const bmi = kg / (metres * metres)
   if (!Number.isFinite(bmi) || bmi < 8 || bmi > 80) return null
 
@@ -242,7 +288,11 @@ export function PlanIntake({ slug }: { slug: string }) {
   const plan = PLAN_BY_SLUG[slug] as DietPlan
 
   const [values, setValues] = useState<FormValues>({})
-  const [unit, setUnit] = useState<Unit>('metric')
+  // Height, weight and waist carry their own unit toggle, so someone can read in
+  // feet and inches but weigh in kilos.
+  const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
+  const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
+  const [waistUnit, setWaistUnit] = useState<WaistUnit>('cm')
   const [submitted, setSubmitted] = useState(false)
   const [attempted, setAttempted] = useState(false)
   const [paying, setPaying] = useState(false)
@@ -299,7 +349,7 @@ export function PlanIntake({ slug }: { slug: string }) {
     [plan.questions],
   )
 
-  const bmi = bmiFor(values, unit)
+  const bmi = bmiFor(values, heightUnit, weightUnit)
 
   const progress = useMemo(() => {
     const filled = requiredIds.filter((id) => (values[id] ?? '').trim().length > 0).length
@@ -312,11 +362,14 @@ export function PlanIntake({ slug }: { slug: string }) {
     for (const id of requiredIds) {
       if (!(values[id] ?? '').trim()) out.push(id)
     }
-    if (unit === 'imperial') {
-      if (!(values.heightFt ?? '').trim()) out.push('height')
+    if (heightUnit === 'ftin') {
+      // In feet + inches mode the cm field is hidden, so judge height by feet alone.
+      const withoutHeight = out.filter((id) => id !== 'height')
+      if (!(values.heightFt ?? '').trim()) withoutHeight.push('height')
+      return [...new Set(withoutHeight)]
     }
     return [...new Set(out)]
-  }, [requiredIds, unit, values])
+  }, [requiredIds, heightUnit, values])
 
   const showErrors = attempted && missing.length > 0
   const missingSet = showErrors ? new Set(missing) : new Set<string>()
@@ -504,45 +557,29 @@ export function PlanIntake({ slug }: { slug: string }) {
                   <Ruler size={14} aria-hidden="true" />
                   Your body measurements
                 </p>
-
-                <div
-                  className="relative inline-flex rounded-full bg-white p-1 shadow-[0_8px_20px_-14px_rgba(0,0,0,0.45)] ring-1 ring-[var(--plan-ink)]/12"
-                  role="group"
-                  aria-label="Unit"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-y-1 w-1/2 rounded-full bg-[var(--plan-ink)] transition-transform duration-300 ${
-                      unit === 'metric' ? 'translate-x-0' : 'translate-x-[98%]'
-                    }`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setUnit('metric')}
-                    aria-pressed={unit === 'metric'}
-                    className={`relative z-10 rounded-full px-4 py-1.5 text-[0.72rem] font-bold transition ${
-                      unit === 'metric' ? 'text-white' : 'opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    cm · kg
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUnit('imperial')}
-                    aria-pressed={unit === 'imperial'}
-                    className={`relative z-10 rounded-full px-4 py-1.5 text-[0.72rem] font-bold transition ${
-                      unit === 'imperial' ? 'text-white' : 'opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    ft · in · lbs
-                  </button>
-                </div>
               </div>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {unit === 'metric' ? (
-                  <div id="field-height-metric">
-                    <FieldLabel htmlFor="height">Height</FieldLabel>
+                {/* Height with its own cm / ft-in toggle */}
+                <div id="field-height-metric">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <label
+                      htmlFor={heightUnit === 'cm' ? 'height' : 'heightFt'}
+                      className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--plan-ink)]"
+                    >
+                      Height
+                    </label>
+                    <UnitToggle
+                      label="Height unit"
+                      options={[
+                        { value: 'cm', label: 'cm' },
+                        { value: 'ftin', label: 'ft · in' },
+                      ]}
+                      value={heightUnit}
+                      onChange={(v) => setHeightUnit(v as HeightUnit)}
+                    />
+                  </div>
+                  {heightUnit === 'cm' ? (
                     <div className="relative">
                       <input
                         id="height"
@@ -558,10 +595,7 @@ export function PlanIntake({ slug }: { slug: string }) {
                         cm
                       </span>
                     </div>
-                  </div>
-                ) : (
-                  <div id="field-height-imperial">
-                    <FieldLabel htmlFor="heightFt">Height</FieldLabel>
+                  ) : (
                     <div className="grid grid-cols-2 gap-2">
                       <div className="relative">
                         <input
@@ -572,6 +606,7 @@ export function PlanIntake({ slug }: { slug: string }) {
                           onChange={(e) => set('heightFt', e.target.value)}
                           className={`${inputClass} pr-11 ${missingSet.has('height') ? 'border-red-400 ring-4 ring-red-100' : ''}`}
                           placeholder="5"
+                          aria-label="Height feet"
                         />
                         <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[0.72rem] font-bold uppercase opacity-35">
                           ft
@@ -584,19 +619,37 @@ export function PlanIntake({ slug }: { slug: string }) {
                           inputMode="numeric"
                           value={values.heightIn ?? ''}
                           onChange={(e) => set('heightIn', e.target.value)}
-                          className={`${inputClass} pr-11 ${missingSet.has('height') ? 'border-red-400 ring-4 ring-red-100' : ''}`}
+                          className={`${inputClass} pr-11`}
                           placeholder="6"
+                          aria-label="Height inches"
                         />
                         <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[0.72rem] font-bold uppercase opacity-35">
                           in
                         </span>
                       </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
 
+                {/* Weight with its own kg / lbs toggle */}
                 <div id="field-weight">
-                  <FieldLabel htmlFor="weight">Weight</FieldLabel>
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <label
+                      htmlFor="weight"
+                      className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--plan-ink)]"
+                    >
+                      Weight
+                    </label>
+                    <UnitToggle
+                      label="Weight unit"
+                      options={[
+                        { value: 'kg', label: 'kg' },
+                        { value: 'lbs', label: 'lbs' },
+                      ]}
+                      value={weightUnit}
+                      onChange={(v) => setWeightUnit(v as WeightUnit)}
+                    />
+                  </div>
                   <div className="relative">
                     <input
                       id="weight"
@@ -606,12 +659,52 @@ export function PlanIntake({ slug }: { slug: string }) {
                       value={values.weight ?? ''}
                       onChange={(e) => set('weight', e.target.value)}
                       className={`${inputClass} pr-14 ${missingSet.has('weight') ? 'border-red-400 ring-4 ring-red-100' : ''}`}
-                      placeholder={unit === 'metric' ? '58' : '128'}
+                      placeholder={weightUnit === 'kg' ? '58' : '128'}
                     />
                     <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.72rem] font-bold uppercase opacity-35">
-                      {unit === 'metric' ? 'kg' : 'lbs'}
+                      {weightUnit === 'kg' ? 'kg' : 'lbs'}
                     </span>
                   </div>
+                </div>
+
+                {/* Waist, optional on every plan, with its own cm / in toggle */}
+                <div id="field-waist" className="sm:col-span-2">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <label
+                      htmlFor="waist"
+                      className="flex items-center gap-1.5 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--plan-ink)]"
+                    >
+                      Waist
+                      <span className="text-[0.6rem] font-semibold tracking-[0.1em] opacity-45">optional</span>
+                    </label>
+                    <UnitToggle
+                      label="Waist unit"
+                      options={[
+                        { value: 'cm', label: 'cm' },
+                        { value: 'in', label: 'in' },
+                      ]}
+                      value={waistUnit}
+                      onChange={(v) => setWaistUnit(v as WaistUnit)}
+                    />
+                  </div>
+                  <div className="relative">
+                    <input
+                      id="waist"
+                      type="number"
+                      step="0.1"
+                      inputMode="decimal"
+                      value={values.waist ?? ''}
+                      onChange={(e) => set('waist', e.target.value)}
+                      className={`${inputClass} pr-14`}
+                      placeholder={waistUnit === 'cm' ? 'Around the navel, e.g. 78' : 'Around the navel, e.g. 31'}
+                    />
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[0.72rem] font-bold uppercase opacity-35">
+                      {waistUnit === 'cm' ? 'cm' : 'in'}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[0.7rem] leading-relaxed opacity-55">
+                    Measure around your natural waist, just above the navel, without holding your breath.
+                  </p>
                 </div>
               </div>
 
@@ -896,6 +989,16 @@ export function PlanIntake({ slug }: { slug: string }) {
                   Body photo
                 </dt>
                 <dd className="mt-0.5 font-semibold">{bodyPhoto ? 'Attached' : 'Not added'}</dd>
+              </div>
+            ) : null}
+            {(values.waist ?? '').trim() ? (
+              <div>
+                <dt className="text-[0.64rem] font-bold uppercase tracking-[0.14em] text-[var(--plan-ink)]/70">
+                  Waist
+                </dt>
+                <dd className="mt-0.5 font-semibold">
+                  {values.waist} {waistUnit === 'cm' ? 'cm' : 'in'}
+                </dd>
               </div>
             ) : null}
           </dl>
